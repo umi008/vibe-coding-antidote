@@ -1,0 +1,178 @@
+<!-- Component samples. Files starting with "_" are built only with: node build.mjs --samples -->
+
+<section class="slide" id="sample-stickers" data-session="1" data-block="00" data-title="Stickers, cápsulas y sellos">
+  <h2>Stickers, cápsulas y sellos</h2>
+  <p class="lead">Un sticker por idea. Ninguno decora sin significar algo.</p>
+  <div style="display: flex; flex-wrap: wrap; gap: 14px 6px; align-items: center; max-width: 1400px;">
+    <span class="sticker c-sun rot-steep"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-warning"/></svg>Riesgo</span>
+    <span class="sticker c-antidote sticker--pill rot-pos"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Método</span>
+    <span class="sticker c-poison sticker--tag"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bug"/></svg>Vibecoding</span>
+    <span class="sticker c-blue sticker--small rot-flat">Azul</span>
+    <span class="sticker c-mint sticker--big rot-pos">Menta</span>
+    <span class="sticker c-tangerine"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-rocket"/></svg>Lanzar</span>
+    <span class="sticker c-violet sticker--pill"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Permisos</span>
+    <span class="sticker c-white rot-steep">Blanco</span>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; gap: 24px 22px; align-items: center;">
+    <span class="capsule" style="--c: var(--antidote)">Cápsula con cabo verde</span>
+    <span class="capsule" style="--c: var(--blue)">Cápsula azul</span>
+    <span class="warn"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-warning"/></svg>Advertencia</span>
+    <span class="rx">Rx</span>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center;">
+    <p class="credit">Por <strong>Ulises Millán</strong></p>
+    <p class="credit credit--closing">Creado por <strong>Ulises Millán</strong> · 2026</p>
+  </div>
+  <div class="float float--br" aria-hidden="true">
+    <span class="sticker sticker--seal c-antidote" style="--rot: 8deg;">ok</span>
+  </div>
+</section>
+
+<section class="slide" id="sample-timeline" data-session="1" data-block="02" data-title="Línea de tiempo">
+  <h2>Una sesión, tres momentos</h2>
+  <ol class="timeline">
+    <li class="timeline__item"><strong>Repaso</strong><span>Lo que ya sabes, en una pregunta.</span></li>
+    <li class="timeline__item"><strong>Idea</strong><span>Un concepto por diapositiva.</span></li>
+    <li class="timeline__item"><strong>Práctica</strong><span>Lo haces tú, con tu agente.</span></li>
+  </ol>
+</section>
+
+<section class="slide" id="sample-versus" data-session="2" data-block="05" data-title="Vibecoding frente a método">
+  <h2>Dos formas de programar con IA</h2>
+  <div class="versus">
+    <article class="versus__side versus__side--poison">
+      <h3 class="versus__title">Vibecoding</h3>
+      <ul>
+        <li>Pides y aceptas sin leer</li>
+        <li>Sin pruebas ni criterio</li>
+      </ul>
+    </article>
+    <div class="versus__vs" aria-hidden="true">vs</div>
+    <article class="versus__side versus__side--antidote">
+      <h3 class="versus__title">Método</h3>
+      <ul>
+        <li>Defines el alcance antes</li>
+        <li>Revisas y pruebas cada cambio</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="slide" id="sample-meter" data-session="2" data-block="06" data-title="Tu contexto se llena">
+  <h2>Cada turno cuesta más</h2>
+  <div class="meter" role="img" aria-label="Contexto al 72 por ciento, con el techo marcado en 75 por ciento" style="--v: 72%; --ceil: 75%;">
+    <div class="meter__track" aria-hidden="true">
+      <span class="meter__fill"></span>
+      <span class="meter__ceiling"></span>
+      <span class="meter__ceiling-label">techo</span>
+    </div>
+    <div class="meter__scale" aria-hidden="true"><span>0</span><span>límite del modelo</span></div>
+  </div>
+  <div class="callout">
+    <span class="callout__icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-gauge"/></svg></span>
+    <p>Calibra el techo antes de que la calidad caiga, no cuando ya cayó.</p>
+  </div>
+  <p class="margin-note">¿y si recortas antes?</p>
+</section>
+
+<section class="slide" id="sample-before-after" data-session="3" data-block="09" data-title="Antes y después">
+  <h2>Mismo encargo, otro resultado</h2>
+  <div class="ba">
+    <div class="ba__col">
+      <h3>Antes</h3>
+      <p>Un prompt largo con todo el historial pegado.</p>
+    </div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="ba__col ba__col--after">
+      <h3>Después</h3>
+      <p>Un contexto curado y un criterio de éxito.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="sample-flow" data-session="3" data-block="10" data-title="Flujo: de la idea al cambio">
+  <h2>Un flujo que se puede repetir</h2>
+  <div class="flow" role="list" aria-label="Pides, revisas, pruebas, decides">
+    <div class="node" role="listitem">Pides</div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node node--accent" role="listitem">Revisas</div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node node--antidote" role="listitem">Pruebas</div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node" role="listitem">Decides</div>
+  </div>
+  <p class="caption">Cada flecha es un paso que tú controlas.</p>
+</section>
+
+<section class="slide" id="sample-layers" data-session="3" data-block="11" data-title="Capas de instrucciones">
+  <div class="two-col">
+    <div>
+      <h2>Capas de instrucciones</h2>
+      <p>De lo general a lo concreto. Cada capa solo dice lo suyo.</p>
+    </div>
+    <ol class="stack">
+      <li class="stack__layer" style="--i: 0;">Global: tus reglas personales</li>
+      <li class="stack__layer" style="--i: 1;">Proyecto: AGENTS.md o CLAUDE.md</li>
+      <li class="stack__layer stack__layer--accent" style="--i: 2;">Tarea: lo que pides ahora</li>
+    </ol>
+  </div>
+</section>
+
+<section class="slide" id="sample-cycle" data-session="4" data-block="13" data-title="El ciclo de QA">
+  <div class="split-visual">
+    <div>
+      <h2>Un ciclo, no una línea</h2>
+      <p>El agente prueba, reporta y vuelve a probar después de cada arreglo.</p>
+    </div>
+    <div class="cycle">
+      <svg class="cycle__ring" viewBox="0 0 760 760" aria-hidden="true" focusable="false">
+        <path d="M520.9 115.1 A300 300 0 0 1 645 239.3"/>
+        <path d="M644.9 520.9 A300 300 0 0 1 520.9 644.9"/>
+        <path d="M239.1 644.9 A300 300 0 0 1 115 520.7"/>
+        <path d="M115.1 239.1 A300 300 0 0 1 239.1 115.1"/>
+      </svg>
+      <div class="cycle__node" style="--a: -90deg;">Pruebas</div>
+      <div class="cycle__node" style="--a: 0deg;">Reporte</div>
+      <div class="cycle__node" style="--a: 90deg;">Arreglo</div>
+      <div class="cycle__node cycle__node--accent" style="--a: 180deg;">Verificar</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="sample-checkin" data-session="4" data-block="14" data-title="Repaso: ¿qué elegirías?">
+  <div class="checkin">
+    <p class="checkin__kicker">Pregunta de repaso</p>
+    <h2 class="checkin__q">¿Cuál es el primer paso antes de pedir un cambio grande?</h2>
+    <ol class="checkin__opts">
+      <li class="checkin__opt"><span class="checkin__letter">A</span>Pedir todo de una vez</li>
+      <li class="checkin__opt"><span class="checkin__letter">B</span>Acotar el alcance y el criterio de éxito</li>
+      <li class="checkin__opt"><span class="checkin__letter">C</span>Cambiar de modelo</li>
+    </ol>
+    <p class="checkin__answer" data-step>Respuesta: <strong>B</strong>. Sin alcance ni criterio no hay forma de verificar.</p>
+  </div>
+</section>
+
+<section class="slide" id="sample-code" data-session="5" data-block="16" data-title="Código y tabla">
+  <h2>Un ejemplo y una tabla</h2>
+  <pre class="code" tabindex="0" aria-label="Ejemplo de configuración JSON"><code>{ "autoCompactWindow": 300000 }</code></pre>
+  <table class="lite">
+    <thead><tr><th>Harness</th><th>Cómo lo haces</th></tr></thead>
+    <tbody>
+      <tr><td>Claude Code</td><td>Ajusta el valor en settings.json</td></tr>
+      <tr><td>Otros harnesses</td><td>Busca la opción equivalente en su documentación</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide" id="sample-shot" data-session="5" data-block="17" data-title="Captura real">
+  <div class="split-visual">
+    <figure class="shot">
+      <div class="shot__frame"><img src="assets/Opencode.jpg" alt="Captura de OpenCode con una sesión de trabajo abierta"></div>
+      <figcaption>Captura de OpenCode. Casi todos los harnesses tienen una vista parecida.</figcaption>
+    </figure>
+    <div>
+      <h2>Tu harness, a la vista</h2>
+      <p>Mira el contexto, el modelo y los comandos antes de confiar en el resultado.</p>
+    </div>
+  </div>
+</section>

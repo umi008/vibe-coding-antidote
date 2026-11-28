@@ -1,0 +1,354 @@
+<!-- Sesión 2 · Contexto y tokens (poison-pink). Bloques 05–09 + repaso y cierre. -->
+
+<section class="slide" id="s2-repaso" data-session="2" data-title="Repaso de la sesión 1">
+  <div class="split-visual">
+    <div class="stack-col" style="justify-items: start;">
+      <h2>Repaso</h2>
+      <span class="capsule" style="--c: var(--blue);">Sesión 1</span>
+      <svg class="ico" aria-hidden="true" focusable="false" style="width: 220px; height: 220px; color: var(--blue);"><use href="#i-brain"/></svg>
+    </div>
+    <div class="stack-col">
+      <div style="display: grid; gap: 14px; justify-items: start;">
+        <span class="sticker c-blue rot-steep">¿Qué es un harness?</span>
+        <p data-step>El cuerpo: herramientas, memoria, interfaz.</p>
+      </div>
+      <div style="display: grid; gap: 14px; justify-items: start;">
+        <span class="sticker c-blue rot-flat">¿Qué archivo lee tu agente solo?</span>
+        <p data-step>CLAUDE.md o AGENTS.md, según tu harness.</p>
+      </div>
+      <div style="display: grid; gap: 14px; justify-items: start;">
+        <span class="sticker c-blue rot-pos">¿Qué hace Herdr que tmux no?</span>
+        <p data-step>Estado de cada agente: working, idle, blocked, done.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Antes de empezar, tres preguntas de la sesión 1. Dales unos segundos para responder en voz alta o en su cabeza, y después revela cada respuesta con la barra espaciadora. Si alguien no recuerda qué es un harness, es la base del resto del curso: el modelo es el cerebro y el harness es el cuerpo que le da herramientas, memoria de la conversación y una interfaz. Con esto arrancamos la sesión 2, que trata de cómo se mueve el contexto.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s2-conversacion" data-session="2" data-block="05" data-title="Cada mensaje reenvía la conversación">
+  <h2>Cada mensaje reenvía toda la conversación</h2>
+  <p class="caption">Lo que recibe la API por turno</p>
+  <div style="width: 100%; display: grid; gap: 22px;">
+    <div data-step style="display: flex; gap: 12px; width: 25%;">
+      <span class="node" style="flex: 1; background: var(--blue); color: #FFFFFF;">Tú 1</span>
+    </div>
+    <div data-step style="display: flex; gap: 12px; width: 50%;">
+      <span class="node" style="flex: 1; background: var(--blue); color: #FFFFFF;">Tú 1</span>
+      <span class="node" style="flex: 1;">IA 1</span>
+      <span class="node" style="flex: 1; background: var(--blue); color: #FFFFFF;">Tú 2</span>
+    </div>
+    <div data-step style="display: flex; gap: 12px; width: 75%;">
+      <span class="node" style="flex: 1; background: var(--blue); color: #FFFFFF;">Tú 1</span>
+      <span class="node" style="flex: 1;">IA 1</span>
+      <span class="node" style="flex: 1; background: var(--blue); color: #FFFFFF;">Tú 2</span>
+      <span class="node" style="flex: 1;">IA 2</span>
+      <span class="node" style="flex: 1; background: var(--blue); color: #FFFFFF;">Tú 3</span>
+    </div>
+    <div data-step style="display: flex; gap: 12px; width: 100%;">
+      <span class="node node--accent" style="flex: 1;">Turno N: toda la conversación otra vez</span>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Esta es la idea que más cambia cómo se usa la IA: el modelo no recuerda nada entre mensajes. En cada turno, tu harness arma una petición con toda la conversación: tu primer mensaje, cada respuesta y cada resultado de herramienta. Por eso la barra crece. Pregunta al grupo qué pasa en el mensaje 50: recibe otra vez los 49 anteriores. Cada turno reprocesa todo, así que una conversación larga cuesta más y responde más lento con cada mensaje nuevo.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s2-tokens" data-session="2" data-block="06" data-title="Input, output y cache">
+  <h2>Input, output y cache</h2>
+  <div class="grid-3">
+    <div style="display: grid; gap: 20px; justify-items: start; align-content: start;">
+      <span class="capsule" style="--c: var(--blue); font-size: 48px;">Input</span>
+      <p>Lo que envías: mensaje, historial y archivos.</p>
+    </div>
+    <div style="display: grid; gap: 20px; justify-items: start; align-content: start;">
+      <span class="capsule" style="--c: var(--tangerine); font-size: 48px;">Output</span>
+      <p>Lo que responde. Suele costar más por token.</p>
+    </div>
+    <div style="display: grid; gap: 20px; justify-items: start; align-content: start;">
+      <span class="capsule" style="--c: var(--antidote); font-size: 48px;">Cache</span>
+      <p>Input reutilizado. Más barato.</p>
+    </div>
+  </div>
+  <div class="meter" role="img" aria-label="Cache hit rate ilustrativo, alto: 80 por ciento" style="--v: 80%; --sess: var(--antidote);">
+    <div class="meter__track" aria-hidden="true"><span class="meter__fill"></span></div>
+    <div class="meter__scale" aria-hidden="true"><span>0 %: sin caché</span><span>100 %: todo en caché</span></div>
+  </div>
+  <p class="caption">Ilustrativo.</p>
+  <aside class="notes">
+    <p>Un token es la unidad que procesa el modelo: aproximadamente tres cuartos de palabra en inglés, y en español varía. El input es todo lo que mandas, y es el que crece sin que lo notes. El output es lo que responde el modelo, y suele costar varias veces más por token. El cache es input que ya se procesó y se reutiliza. El cache hit rate es el porcentaje de input que salió de caché. La barra es ilustrativa; tu número real depende de tu uso.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s2-cache" data-session="2" data-block="06" data-title="El orden afecta al cache">
+  <h2>El orden afecta al caché</h2>
+  <div class="ba">
+    <div class="ba__col">
+      <h3>Inicio cambiante</h3>
+      <p>El system prompt cambia en cada turno.</p>
+    </div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="ba__col ba__col--after">
+      <h3>Inicio estable</h3>
+      <p>Reglas fijas al principio; lo que cambia, al final.</p>
+    </div>
+  </div>
+  <p class="caption" style="max-width: none;">Baja el hit rate: cambiar el inicio o esperar mucho.</p>
+  <div class="float float--tr" aria-hidden="true">
+    <span class="sticker c-antidote rot-pos">Estable = barato</span>
+  </div>
+  <aside class="notes">
+    <p>Aquí está el truco práctico. El caché reutiliza el principio de la petición, así que el orden importa. Si cambias el system prompt, o metes contenido volátil al principio, el caché no sirve y pagas el procesamiento completo. La regla: deja estable el inicio, con reglas y bloques fijos, y pon lo que cambia al final. Dos cosas bajan el hit rate: un contexto que cambia mucho entre turnos y pasar mucho rato entre mensajes, porque el caché puede expirar. El tiempo exacto de expiración depende del proveedor.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s2-checkin-cache" data-session="2" data-block="06" data-title="Repaso: qué baja el cache">
+  <div class="checkin">
+    <p class="checkin__kicker">Repaso</p>
+    <h2 class="checkin__q">¿Qué baja el cache hit rate?</h2>
+    <ol class="checkin__opts">
+      <li class="checkin__opt"><span class="checkin__letter">A</span>Un inicio de contexto estable</li>
+      <li class="checkin__opt"><span class="checkin__letter">B</span>Un contexto que cambia mucho entre turnos</li>
+      <li class="checkin__opt"><span class="checkin__letter">C</span>Reutilizar el mismo system prompt</li>
+    </ol>
+    <p class="checkin__answer" data-step>Respuesta: <strong>B</strong>. Lo que cambia no entra en caché.</p>
+  </div>
+  <aside class="notes">
+    <p>Pausa de práctica. Pide que contesten antes de revelar. La respuesta es B: si el contexto cambia mucho entre turnos, el caché no se reutiliza. Las opciones A y C suben el hit rate, porque mantienen estable el prefijo. Si alguien elige A o C, vuelve al diagrama de la diapositiva anterior: lo que se repite es lo que el caché aprovecha.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s2-compactar" data-session="2" data-block="07" data-title="Compactar o sesión nueva">
+  <h2>Compactar o empezar de cero</h2>
+  <div style="width: 100%; display: grid; grid-template-columns: 1fr 170px 1fr; align-items: center;">
+    <div class="node node--accent" style="font: 800 52px/1.15 var(--font-display); padding: 48px 52px; border-radius: 28px;">¿Lo que necesitas depende de algo decidido en esta conversación?</div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div style="display: grid; gap: 36px;">
+      <div class="node node--antidote" style="padding: 36px 40px;"><strong>Sí:</strong> compacta con <code style="font-family: var(--font-mono);">/compact</code> (o el equivalente de tu harness).</div>
+      <div class="node" style="padding: 36px 40px;"><strong>No:</strong> abre sesión nueva con tus reglas de agente.</div>
+    </div>
+  </div>
+  <div class="float float--tr" aria-hidden="true">
+    <span class="sticker c-sun rot-steep">Si dudas, pregúntate esto</span>
+  </div>
+  <aside class="notes">
+    <p>Esta decisión es la que más confunde. Antes de elegir, pregúntate si lo que necesitas depende de algo que se decidió en esta conversación. Si sí, compacta: el harness resume decisiones y estado, y sigues en la misma sesión. Si no, abre sesión nueva: solo cargas las reglas del proyecto y lo que tú le pases. Si el historial está sucio de intentos fallidos, pide un resumen que ignore los callejones sin salida, para no contaminarlo.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s2-senales" data-session="2" data-block="07" data-title="Señales de que hay que cortar">
+  <h2>Señales de que hay que cortar</h2>
+  <div style="width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 56px 64px; justify-items: start; margin-top: 16px;">
+    <span class="sticker c-sun" style="--rot: -4deg;"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-warning"/></svg>Repite preguntas ya respondidas</span>
+    <span class="sticker c-sun" style="--rot: 3deg;"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-warning"/></svg>Se contradice o olvida una regla</span>
+    <span class="sticker c-sun" style="--rot: -2deg;"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-warning"/></svg>Lento y caro, misma tarea</span>
+    <span class="sticker c-sun" style="--rot: 4deg;"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-warning"/></svg>Intentos fallidos acumulados</span>
+  </div>
+  <p class="caption">No sigas sumando mensajes. Compacta o abre sesión nueva.</p>
+  <aside class="notes">
+    <p>Estas son las señales que tienes que reconocer. El agente repite preguntas que ya respondiste, se contradice o olvida una regla que dijiste al principio, o se vuelve más lento y más caro sin que la tarea haya cambiado de tamaño. También cuenta el historial lleno de intentos fallidos: ese ruido sigue compitiendo por la atención en cada mensaje nuevo. Cuando veas una, no sigas sumando mensajes. Compacta o abre sesión nueva; la regla para elegir ya la viste.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s2-checkin-sesion" data-session="2" data-block="07" data-title="Repaso: cuándo abrir sesión nueva">
+  <div class="checkin">
+    <p class="checkin__kicker">Repaso</p>
+    <h2 class="checkin__q">Tu tarea nueva no depende de nada de lo hablado antes. ¿Qué haces?</h2>
+    <ol class="checkin__opts">
+      <li class="checkin__opt"><span class="checkin__letter">A</span>Compactar la conversación</li>
+      <li class="checkin__opt"><span class="checkin__letter">B</span>Abrir una sesión nueva</li>
+      <li class="checkin__opt"><span class="checkin__letter">C</span>Seguir sumando mensajes</li>
+    </ol>
+    <p class="checkin__answer" data-step>Respuesta: <strong>B</strong>. Sin dependencia, sesión nueva: más barata y limpia.</p>
+  </div>
+  <aside class="notes">
+    <p>La respuesta es B. Si la tarea no depende de nada de lo hablado antes, abrir sesión nueva es más barato y más limpio. La A solo tendría sentido si la tarea siguiera siendo la misma y hubiera decisiones que conservar. La C es el error típico: seguir escribiendo sobre una conversación que ya cambió de tema, con todo el historial viajando en cada mensaje.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s2-umbral" data-session="2" data-block="08" data-title="En el medio, el contexto se pierde">
+  <h2>En contextos largos, el medio se pierde</h2>
+  <svg viewBox="0 0 1600 500" role="img" aria-label="Curva en U: el dato se recupera bien al principio y al final del contexto, y se pierde en el medio" style="width: 100%; height: auto; display: block;">
+    <line x1="60" y1="440" x2="1540" y2="440" style="stroke: var(--text-soft); stroke-width: 4; stroke-linecap: round;"/>
+    <path d="M120 110 Q800 640 1480 110" fill="none" style="stroke: var(--outline); stroke-width: 12; stroke-linecap: round;"/>
+    <circle cx="120" cy="110" r="16" style="fill: var(--antidote); stroke: var(--outline); stroke-width: 4;"/>
+    <circle cx="800" cy="375" r="20" style="fill: var(--poison); stroke: var(--outline); stroke-width: 4;"/>
+    <circle cx="1480" cy="110" r="16" style="fill: var(--antidote); stroke: var(--outline); stroke-width: 4;"/>
+    <text x="60" y="60" style="font: 700 34px var(--font-body); fill: var(--text);">se recupera bien</text>
+    <text x="1540" y="60" text-anchor="end" style="font: 700 34px var(--font-body); fill: var(--text);">se recupera bien</text>
+    <text x="800" y="290" text-anchor="middle" style="font: 800 44px var(--font-display); fill: var(--text);">en el medio se pierde</text>
+    <text x="120" y="492" text-anchor="middle" style="font: 600 32px var(--font-body); fill: var(--text-soft);">principio</text>
+    <text x="800" y="492" text-anchor="middle" style="font: 600 32px var(--font-body); fill: var(--text-soft);">medio</text>
+    <text x="1480" y="492" text-anchor="middle" style="font: 600 32px var(--font-body); fill: var(--text-soft);">final</text>
+  </svg>
+  <div style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 32px;">
+    <p class="caption">Eje vertical: recuperación del dato. Ilustrativo. Liu et al., TACL 2024.</p>
+    <p class="margin-note">¿dónde dejaste lo importante?</p>
+  </div>
+  <aside class="notes">
+    <p>Este es el patrón que describieron Liu y colaboradores en TACL 2024, en el artículo "Lost in the Middle" (arXiv:2307.03172). Cuando el dato relevante está en distintas posiciones de un contexto largo, los modelos lo recuperan mejor al principio o al final, y peor en el medio. La curva es ilustrativa: muestra la forma del patrón, no valores medidos. La consecuencia práctica: lo crítico va al principio o al final del prompt, y solo entra lo relevante; el repo entero "por las dudas" no ayuda.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s2-context-rot" data-session="2" data-block="08" data-title="Context rot: degradación no uniforme">
+  <h2>Con más contexto, el rendimiento se degrada</h2>
+  <div class="meter" role="img" aria-label="Escala ilustrativa: la calidad baja de contexto corto y curado a contexto largo con distractores" style="margin-top: 40px;">
+    <div class="meter__track" aria-hidden="true">
+      <span style="position: absolute; top: 0; bottom: 0; left: 0; width: 34%; border-radius: 999px 0 0 999px; background: var(--antidote); border-right: 3px solid var(--outline);"></span>
+      <span style="position: absolute; top: 0; bottom: 0; left: 34%; width: 33%; background: var(--sun); border-right: 3px solid var(--outline);"></span>
+      <span style="position: absolute; top: 0; bottom: 0; left: 67%; right: 0; border-radius: 0 999px 999px 0; background: var(--poison);"></span>
+    </div>
+    <div class="meter__scale" aria-hidden="true"><span>Corto y curado: calidad alta</span><span>Largo con distractores: calidad baja</span></div>
+  </div>
+  <div style="width: 100%; display: flex; align-items: center; gap: 48px;">
+    <span class="sticker sticker--big c-sun rot-steep">18 modelos de punta</span>
+    <p class="caption">Chroma Research, <em>Context Rot</em> (jul. 2025). Barra ilustrativa, no una medida.</p>
+  </div>
+  <aside class="notes">
+    <p>Chroma Research publicó en julio de 2025 el estudio "Context Rot": evaluaron 18 modelos de punta en tareas simples y controladas, cambiando solo el largo del input. El desempeño cae de forma no uniforme, incluso en tareas triviales, y empeora con distractores, que es contenido relacionado pero irrelevante. La barra es cualitativa, para ver la dirección, no para dar cifras. Fuente: trychroma.com/research/context-rot. Mensaje: más contexto no es gratis; también puede restar.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s2-checkin-medio" data-session="2" data-block="08" data-title="Repaso: dónde poner lo crítico">
+  <div class="checkin">
+    <p class="checkin__kicker">Repaso</p>
+    <h2 class="checkin__q">Un contrato de 80 páginas: ¿dónde pones la regla crítica?</h2>
+    <ol class="checkin__opts">
+      <li class="checkin__opt"><span class="checkin__letter">A</span>En medio, junto a los detalles</li>
+      <li class="checkin__opt"><span class="checkin__letter">B</span>Al principio o al final</li>
+      <li class="checkin__opt"><span class="checkin__letter">C</span>Da igual dónde</li>
+    </ol>
+    <p class="checkin__answer" data-step>Respuesta: <strong>B</strong>. Ahí el modelo recupera mejor el dato.</p>
+  </div>
+  <aside class="notes">
+    <p>Respuesta B. En un bloque grande, el medio es la zona donde el dato se pierde con más facilidad, según el patrón en U. Pon la regla crítica al inicio o al final, y recorta antes de pegar el bloque lo que no aporta. La opción C es tentadora porque suena a "el modelo lo lee todo", pero la evidencia dice que no lo recupera igual en cualquier posición.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s2-techo" data-session="2" data-block="09" data-title="Pon un techo de contexto">
+  <h2>Pon un techo antes de que caiga la calidad</h2>
+  <div class="flow" role="list" aria-label="El contexto crece, llegas a tu techo, compactas o cortas">
+    <div class="node" role="listitem" style="display: grid; justify-items: center; gap: 18px; padding: 40px 30px;">
+      <svg class="ico" aria-hidden="true" focusable="false" style="width: 96px; height: 96px;"><use href="#i-battery"/></svg>Crece el contexto
+    </div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node node--accent" role="listitem" style="display: grid; justify-items: center; gap: 18px; padding: 40px 30px;">
+      <svg class="ico" aria-hidden="true" focusable="false" style="width: 96px; height: 96px;"><use href="#i-gauge"/></svg>Llegas a tu techo
+    </div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node node--antidote" role="listitem" style="display: grid; justify-items: center; gap: 18px; padding: 40px 30px;">
+      <svg class="ico" aria-hidden="true" focusable="false" style="width: 96px; height: 96px;"><use href="#i-scissors"/></svg>Compactas o cortas
+    </div>
+  </div>
+  <p>La calidad se mantiene. Define el número antes de necesitarlo.</p>
+  <aside class="notes">
+    <p>Aquí está la idea central del bloque. Un techo es un número de tokens en el que decides que la sesión se compacta o se corta. Lo defines antes de necesitarlo, no cuando la calidad ya cayó. El flujo es el mismo en cualquier harness: el contexto crece, llegas a tu techo, compactas o cortas, y la calidad se mantiene. Pregunta al grupo: ¿en qué momento notaron por primera vez que el agente empezó a repetirse?</p>
+  </aside>
+</section>
+
+<section class="slide" id="s2-trampa-ego" data-session="2" data-block="09" data-title="La trampa del ego">
+  <div style="padding: 24px 0 56px 0;">
+    <span class="sticker sticker--big c-white strike" style="--rot: -3deg;">“Mi trabajo sí necesita todo ese contexto”</span>
+  </div>
+  <h2>Casi siempre es una excusa.</h2>
+  <div style="width: 100%; display: flex; gap: 32px; flex-wrap: wrap;">
+    <span class="capsule" style="--c: var(--antidote); font-size: 40px;">Contexto curado</span>
+    <span class="capsule" style="--c: var(--blue); font-size: 40px;">Subagente</span>
+    <span class="capsule" style="--c: var(--mint); font-size: 40px;">Sesión nueva</span>
+  </div>
+  <p class="caption">Prueba: si tu respuesta es “por si acaso”, ya tienes el diagnóstico.</p>
+  <aside class="notes">
+    <p>Vamos con la parte incómoda, y no es un juicio sobre ti: todos caemos. "Mi trabajo sí necesita todo ese contexto" suena razonable y casi siempre es una excusa. Casi ninguna tarea necesita el historial completo; necesita lo relevante: los archivos, la decisión tomada, el error exacto. Hay tres herramientas que le ganan al volumen: el contexto curado, un subagente si tu harness lo ofrece (la subtarea corre en su propia ventana y te devuelve solo el resultado), y la sesión nueva.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s2-tabla-harness" data-session="2" data-block="09" data-title="Cómo en tu harness">
+  <h2>Cómo en tu harness</h2>
+  <table class="lite">
+    <thead><tr><th>Harness</th><th>Cómo fijas el techo</th></tr></thead>
+    <tbody>
+      <tr><td>Claude Code</td><td><code style="font-family: var(--font-mono);">/autocompact 300k</code> · ajuste <code style="font-family: var(--font-mono);">autoCompactWindow: 300000</code> · variable <code style="font-family: var(--font-mono);">CLAUDE_CODE_AUTO_COMPACT_WINDOW=300000</code> · revisa el uso con <code style="font-family: var(--font-mono);">/context</code></td></tr>
+      <tr><td>Otros harnesses (opencode, pi, Codex, Kilo…)</td><td>Busca en su doc o config algo como "auto compact", "context limit" o "threshold". El nombre cambia por harness.</td></tr>
+      <tr><td>Si tu harness no lo ofrece</td><td>Hazlo a mano: mira el indicador de contexto y usa <code style="font-family: var(--font-mono);">/compact</code> (o el equivalente de tu harness) al llegar a tu número.</td></tr>
+    </tbody>
+  </table>
+  <p class="caption">La fila de Claude Code está verificada contra su documentación oficial (9 oct. 2026).</p>
+  <aside class="notes">
+    <p>Aquí va lo específico de cada harness, en una tabla. La primera fila es un ejemplo verificado con Claude Code, contra su documentación oficial. Hay una precedencia: variable de entorno, luego /autocompact, luego el flag --autocompact y al final autoCompactWindow. En la variable usa número plano: los sufijos como 300k solo funcionan desde la v2.1.304. Las otras filas sirven en cualquier harness: busca el nombre de la opción en su documentación, porque cambia; y si no existe, lo haces a mano. Fuentes: code.claude.com/docs/en/settings-reference.md, env-vars.md y model-config.md.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s2-techo-300k" data-session="2" data-block="09" data-title="300k: punto de partida">
+  <h2>300k es un punto de partida, no una ley</h2>
+  <div class="meter" role="img" aria-label="Ejemplo: contexto al 22 por ciento de un modelo de 1 millón de tokens, con el techo en 300 mil" style="--v: 22%; --ceil: 30%; margin-top: 64px;">
+    <div class="meter__track" aria-hidden="true">
+      <span class="meter__fill"></span>
+      <span class="meter__ceiling"></span>
+      <span class="meter__ceiling-label">techo 300k</span>
+    </div>
+    <div class="meter__scale" aria-hidden="true"><span>0</span><span>ventana de 1M de tokens</span></div>
+  </div>
+  <div class="meter" role="img" aria-label="Modelo de 200 mil tokens: compacta al llegar a 200 mil, antes de cualquier techo de 300 mil" style="--v: 100%;">
+    <div class="meter__track" aria-hidden="true"><span class="meter__fill"></span></div>
+    <div class="meter__scale" aria-hidden="true"><span>0</span><span>ventana de 200K: compacta aquí</span></div>
+  </div>
+  <div class="callout callout--warn">
+    <span class="callout__icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-warning"/></svg></span>
+    <p>Solo importa con ventanas grandes: en 200K, el techo nunca actúa.</p>
+  </div>
+  <div class="float float--tr" aria-hidden="true">
+    <span class="sticker c-sun rot-steep">Calíbralo con tu historial</span>
+  </div>
+  <aside class="notes">
+    <p>300.000 tokens es la heurística de partida del curso, un punto de referencia y no una ley. Calíbralo con tus conversaciones. Solo importa en modelos con ventana grande, como el de 1M de la barra de arriba. En Claude Code, los modelos de 1M compactan por defecto alrededor de 967K, así que un techo de 300K corta mucho antes: es una decisión consciente. En un modelo de 200K, el harness ya compacta en 200K y el techo no cambia nada. Fuentes: code.claude.com/docs/en/env-vars.md y model-config.md.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s2-prompt-techo" data-session="2" data-block="09" data-title="Pide a tu agente tu número">
+  <h2>Pide a tu agente que calcule tu número</h2>
+  <pre class="code" tabindex="0" aria-label="Prompt para calcular tu techo de contexto con tus conversaciones"><code>Analiza mis conversaciones pasadas de esta herramienta (ubícalas en su
+carpeta de sesiones/historial), busca en qué punto de tamaño de contexto
+empecé a repetirme, corregirte o abandonar la sesión, y recomiéndame un
+techo de contexto en tokens con evidencia.</code></pre>
+  <ol class="timeline">
+    <li class="timeline__item"><strong>Sesiones</strong><span>Qué conversaciones revisó.</span></li>
+    <li class="timeline__item"><strong>Deterioro</strong><span>En qué tamaño empezó.</span></li>
+    <li class="timeline__item"><strong>Techo</strong><span>Un número, con evidencia.</span></li>
+  </ol>
+  <aside class="notes">
+    <p>Este es el cierre del bloque: que tu agente calcule el número con tu propia evidencia. Copia el prompt tal cual, en el harness que uses. Dónde viven los historiales depende del harness y de su versión; si no lo sabes, pregúntale al agente dónde guarda el suyo. En Claude Code son archivos JSONL bajo ~/.claude/projects/, pero la ubicación puede variar. Pide sesiones concretas y un tamaño en tokens, no una cifra inventada. Si te devuelve un número sin citar conversaciones, pídele la evidencia.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s2-checkin-300k" data-session="2" data-block="09" data-title="Repaso: techo en un modelo de 200K">
+  <div class="checkin">
+    <p class="checkin__kicker">Repaso</p>
+    <h2 class="checkin__q">Modelo de 200K y techo de 300K: ¿qué pasa?</h2>
+    <ol class="checkin__opts">
+      <li class="checkin__opt"><span class="checkin__letter">A</span>Que compactará a 300K</li>
+      <li class="checkin__opt"><span class="checkin__letter">B</span>No cambia nada: compacta en 200K</li>
+      <li class="checkin__opt"><span class="checkin__letter">C</span>Que sube el límite a 300K</li>
+    </ol>
+    <p class="checkin__answer" data-step>Respuesta: <strong>B</strong>. Antes llega el límite de 200K.</p>
+  </div>
+  <aside class="notes">
+    <p>Respuesta B. Con un modelo de 200K, el harness ya compacta en 200K, así que un techo de 300K no cambia nada. Si alguien eligió A, recuerda que el compactado ocurre antes de llegar a 300K. Si eligió C, aclara que el techo no sube la ventana del modelo: solo decide cuándo se compacta o se corta. Este es el último repaso del bloque 09.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s2-fin" data-session="2" data-title="Fin de sesión 2">
+  <h2>Fin de sesión 2</h2>
+  <ol class="timeline">
+    <li class="timeline__item"><strong>Historial</strong><span>Viaja completo en cada mensaje.</span></li>
+    <li class="timeline__item"><strong>Cortes</strong><span>Compacta o empieza de cero a tiempo.</span></li>
+    <li class="timeline__item"><strong>Techo</strong><span>Calíbralo con tu propia evidencia.</span></li>
+  </ol>
+  <div style="display: flex; align-items: center; gap: 48px;">
+    <span class="sticker sticker--big c-mint rot-pos">Sesión 3: MCP y skills</span>
+    <p class="caption">Le daremos herramientas y procedimientos a tu agente.</p>
+  </div>
+  <aside class="notes">
+    <p>Cierre de la sesión 2. Tres ideas para llevarte: el historial viaja completo en cada mensaje, así que compacta o empieza de cero a tiempo; las señales de corte te dicen cuándo; y el techo se calibra con tu propia evidencia. La próxima sesión cambia de tema: herramientas del agente. MCP es un protocolo para conectar herramientas, y las skills son procedimientos escritos en markdown que el agente carga cuando hacen falta.</p>
+  </aside>
+</section>

@@ -1,0 +1,339 @@
+<!-- Session 5 · Tu flujo (blocks 16-18). Components follow src/KIT.md; no CSS lives in this file. -->
+
+<section class="slide" id="s5-repaso" data-session="5" data-title="Repaso de la sesión 4">
+  <h2>Repaso: sesión 4</h2>
+  <div class="stack-col" style="gap: 56px;">
+    <div style="display: grid; justify-items: start; gap: 10px;">
+      <span class="sticker c-tangerine" style="--rot: -2deg;">¿Qué convierte un hallazgo en test?</span>
+      <p class="caption" data-step>Confirmarlo y congelarlo.</p>
+    </div>
+    <div style="display: grid; justify-items: start; gap: 10px; margin-left: 120px;">
+      <span class="sticker c-tangerine" style="--rot: 2deg;">¿Por qué el review lo hace otro agente?</span>
+      <p class="caption" data-step>Evita el sesgo de confirmación.</p>
+    </div>
+    <div style="display: grid; justify-items: start; gap: 10px; margin-left: 60px;">
+      <span class="sticker c-tangerine" style="--rot: -2deg;">¿Qué señal avisa que no ahorra?</span>
+      <p class="caption" data-step>Tarda igual o más que a mano.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Antes de avanzar, tres preguntas de la sesión 4. Da unos treinta segundos y pide respuestas en voz alta; después revela cada respuesta con la barra espaciadora. Lo que importa: un hallazgo del agente no es un test hasta que tú lo confirmas y lo congelas. El review lo hace alguien sin tu contexto. Y si revisar PRs con IA tarda igual que escribir a mano, el método no está ahorrando nada.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s5-workflow" data-session="5" data-block="16" data-title="Qué es un workflow preempaquetado">
+  <div class="split-visual" style="grid-template-columns: 0.75fr 1.25fr;">
+    <div class="stack-col">
+      <h2>Un workflow configura tu harness; no lo reemplaza</h2>
+      <p>Agentes, reglas, skills y MCPs ya armados, sobre tu harness.</p>
+      <div><span class="capsule" style="--c: var(--antidote)">Como oh-my-zsh sobre zsh</span></div>
+    </div>
+    <ol class="stack" aria-label="Capas de configuración">
+      <li class="stack__layer" style="--i: 0;">Tu harness: la herramienta base</li>
+      <li class="stack__layer stack__layer--accent" style="--i: 1;">Workflow: la configuración armada</li>
+      <li class="stack__layer" style="--i: 2;">Tu CLAUDE.md o AGENTS.md: tus reglas</li>
+    </ol>
+  </div>
+  <aside class="notes">
+    <p>Un workflow preempaquetado es una capa de configuración que alguien armó por ti: agentes, reglas, skills y MCPs. Se instala sobre un harness que ya tienes. La analogía es oh-my-zsh sobre zsh: no reemplaza la shell, la configura. Por eso la pregunta no es qué workflow es el mejor, sino cuánta configuración de más necesitas de verdad para tu trabajo.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s5-ejemplos-multi" data-session="5" data-block="16" data-title="Workflows multi-harness y para OpenCode">
+  <h2>Workflows multi-harness y OpenCode</h2>
+  <div class="grid-3">
+    <article class="ba__col" style="min-height: 0;">
+      <h3 style="font-size: 40px;">Gentle-AI</h3>
+      <p>Memoria, skills y flujo ODD/RDD.</p>
+      <span class="capsule" style="--c: var(--antidote)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Memoria persistente</span>
+      <span class="capsule" style="--c: var(--poison)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cross"/></svg>Instalación compleja</span>
+    </article>
+    <article class="ba__col" style="min-height: 0;">
+      <h3 style="font-size: 40px;">oh-my-openagent</h3>
+      <p>Varios agentes, cada uno con su modelo.</p>
+      <span class="capsule" style="--c: var(--antidote)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Modelo por agente</span>
+      <span class="capsule" style="--c: var(--poison)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cross"/></svg>Mantenimiento alto</span>
+    </article>
+    <article class="ba__col" style="min-height: 0;">
+      <h3 style="font-size: 40px;">oh-my-opencode-slim</h3>
+      <p>Agentes core bajo un orquestador.</p>
+      <span class="capsule" style="--c: var(--antidote)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Ahorra tokens</span>
+      <span class="capsule" style="--c: var(--poison)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cross"/></svg>Menos cobertura</span>
+    </article>
+  </div>
+  <aside class="notes">
+    <p>Gentle-AI configura varios harnesses y trae memoria persistente con Engram y el flujo ODD/RDD. oh-my-openagent es para OpenCode: varios agentes con su propio modelo; es muy completo, y por eso cuesta mantenerlo. oh-my-opencode-slim es la versión liviana, con un set core de agentes. Fuentes: github.com/Gentleman-Programming/gentle-ai, github.com/code-yeongyu/oh-my-openagent, github.com/alvinunreal/oh-my-opencode-slim. Verifica la versión que instalas; estos proyectos cambian rápido.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s5-ejemplos-cc" data-session="5" data-block="16" data-title="Equivalentes de la comunidad para Claude Code">
+  <h2>Equivalentes para Claude Code</h2>
+  <div class="grid-3">
+    <article class="ba__col" style="min-height: 0;">
+      <h3 style="font-size: 40px;">claude-code-templates</h3>
+      <p>Catálogo visual, agentes y skills.</p>
+      <span class="capsule" style="--c: var(--antidote)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Catálogo enorme</span>
+      <span class="capsule" style="--c: var(--poison)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cross"/></svg>Atado a Claude Code</span>
+    </article>
+    <article class="ba__col" style="min-height: 0;">
+      <h3 style="font-size: 40px;">wshobson/agents</h3>
+      <p>Código plano que puedes adaptar.</p>
+      <span class="capsule" style="--c: var(--antidote)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Fácil de adaptar</span>
+      <span class="capsule" style="--c: var(--poison)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cross"/></svg>Setup manual</span>
+    </article>
+    <article class="ba__col" style="min-height: 0;">
+      <h3 style="font-size: 40px;">awesome-claude-code</h3>
+      <p>Lista curada de herramientas.</p>
+      <span class="capsule" style="--c: var(--antidote)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Punto de partida</span>
+      <span class="capsule" style="--c: var(--poison)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cross"/></svg>No instala nada</span>
+    </article>
+  </div>
+  <aside class="notes">
+    <p>No existe un oh-my-claude-code oficial; estos son equivalentes de la comunidad para Claude Code. claude-code-templates es un catálogo de agentes, comandos y skills con interfaz, pero está atado a Claude Code. wshobson/agents es código plano que puedes leer, portar y adaptar. awesome-claude-code es una lista para descubrir herramientas: no instala nada. Si usas otro harness, busca su equivalente. Fuentes: github.com/davila7/claude-code-templates, github.com/wshobson/agents, github.com/hesreallyhim/awesome-claude-code.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s5-elegir" data-session="5" data-block="16" data-title="Cómo elegir el tuyo">
+  <h2>Cómo elegir el tuyo</h2>
+  <ol class="stack">
+    <li class="stack__layer" style="--i: 0;"><strong>1.</strong> Empieza por el harness que ya usa tu equipo</li>
+    <li class="stack__layer stack__layer--accent" style="--i: 1;"><strong>2.</strong> Suma un componente a la vez</li>
+    <li class="stack__layer" style="--i: 2;"><strong>3.</strong> Comprueba que de verdad lo usan</li>
+  </ol>
+  <div class="callout">
+    <span class="callout__icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-question"/></svg></span>
+    <p>Un workflow no reemplaza tu CLAUDE.md o AGENTS.md: lo complementa.</p>
+  </div>
+  <aside class="notes">
+    <p>Empieza por el harness que ya usa tu equipo, aunque no sea tu favorito. No migres de harness solo por un workflow que te gustó. Suma un componente a la vez y comprueba que se usa antes de agregar el siguiente. Y recuerda: un workflow no reemplaza las reglas de proyecto. El stack, el alcance y lo que no se toca siguen siendo escritos por el equipo.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s5-fases" data-session="5" data-block="16" data-title="Flujo por fases con tu OK">
+  <h2>Auditar primero, arreglar con tu OK</h2>
+  <div class="flow" role="list" aria-label="Auditar sin tocar nada, tu OK, arreglar en orden fijo, un commit por paso" style="justify-content: space-between; width: 100%;">
+    <div class="node" role="listitem">Auditar<span class="caption" style="display: block;">sin tocar nada</span></div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <span class="sticker c-sun sticker--seal rot-steep" role="listitem" style="margin: 0;">Tu<br>OK</span>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node node--accent" role="listitem">Arreglar<span class="caption" style="display: block;">en orden fijo</span></div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node node--antidote" role="listitem">Un commit<span class="caption" style="display: block;">por paso</span></div>
+  </div>
+  <div class="callout" style="margin-top: 48px;">
+    <span class="callout__icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-question"/></svg></span>
+    <p>Ningún cambio antes de que des tu OK.</p>
+  </div>
+  <aside class="notes">
+    <p>Un flujo por fases con puertas humanas. Primero se audita sin tocar nada: el agente lee, mide y reporta qué no cumple el estándar del equipo. Después pide tu OK. Solo con ese OK se arregla, en un orden fijo que se decide antes de empezar. Cada paso queda en su propio commit, así que cualquier cambio se revisa y se revierte por separado. Pregunta a la sala: ¿qué cambiaría en su repo si el agente arreglara todo a la vez, sin pedir OK?</p>
+  </aside>
+</section>
+
+<section class="slide" id="s5-commit-paso" data-session="5" data-block="16" data-title="Un commit por paso">
+  <h2>Un commit por paso; el refactor, aparte</h2>
+  <div class="versus">
+    <article class="versus__side versus__side--poison">
+      <h3 class="versus__title">Mezclado</h3>
+      <ul><li>Adopción y refactor juntos</li><li>Si falla, no sabes qué lo causó</li></ul>
+    </article>
+    <div class="versus__vs" aria-hidden="true">vs</div>
+    <article class="versus__side versus__side--antidote">
+      <h3 class="versus__title">Por pasos</h3>
+      <ul><li>Commit solo de adopción</li><li>El refactor, en otro commit</li><li>Cada paso se revierte solo</li></ul>
+    </article>
+  </div>
+  <aside class="notes">
+    <p>Dentro de cada paso, el commit de adopción solo cambia la configuración. Si en medio aparece algo que conviene refactorizar, va en su propio commit, después. La razón es práctica: cuando algo falla, puedes revertir un paso sin deshacer el otro, y la revisión se hace sobre un cambio con una sola intención. Pide a la sala un ejemplo de un commit que mezcló todo y qué le costó después.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s5-checkin-16" data-session="5" data-block="16" data-title="Repaso: elegir un workflow">
+  <div class="checkin">
+    <p class="checkin__kicker">Pregunta de repaso</p>
+    <h2 class="checkin__q">¿Qué harías primero para elegir un workflow?</h2>
+    <ol class="checkin__opts">
+      <li class="checkin__opt"><span class="checkin__letter">A</span>El que tenga más agentes</li>
+      <li class="checkin__opt"><span class="checkin__letter">B</span>Empezar por el harness del equipo</li>
+      <li class="checkin__opt"><span class="checkin__letter">C</span>Migrar a otro harness</li>
+    </ol>
+    <p class="checkin__answer" data-step>Respuesta: <strong>B</strong>. El workflow va sobre tu harness.</p>
+  </div>
+    <aside class="notes">
+    <p>Da un momento antes de revelar. El error típico es elegir por cantidad de agentes o componentes, no por el harness que el equipo ya usa. El workflow se instala sobre tu harness, no al revés. Si alguien contesta C, pregúntale qué ganaría al migrar y qué perdería el equipo mientras tanto.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s5-tesis" data-session="5" data-block="17" data-title="Copia el principio, no el setup">
+  <h1>Copia el principio, no el setup</h1>
+  <div class="ba">
+    <div class="ba__col">
+      <h3>Setup</h3>
+      <p>Clonas la carpeta de configuración de alguien: agentes, reglas y hooks que no entiendes.</p>
+    </div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="ba__col ba__col--after">
+      <h3>Principio</h3>
+      <p>Una regla mínima que entiendes, pruebas y adaptas a tu flujo.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Este es el centro de la sesión. Lo que te sirve de otro flujo es el principio mínimo, no su configuración completa. Clonar un setup trae agentes, reglas y hooks que no entiendes, y no sabes qué sobra. Copiar un principio te deja algo que puedes probar, medir y adaptar. Pregunta al grupo: ¿qué han copiado alguna vez sin entender?</p>
+  </aside>
+</section>
+
+<section class="slide" id="s5-filtro" data-session="5" data-block="17" data-title="El filtro de 4 preguntas">
+  <h2>Cuatro preguntas antes de adoptar algo</h2>
+  <ol class="stack">
+    <li class="stack__layer" style="--i: 0;"><strong style="font-family: var(--font-display); font-size: 56px; margin-right: 0.35em;">1</strong>¿Qué problema resuelve?</li>
+    <li class="stack__layer" style="--i: 1;"><strong style="font-family: var(--font-display); font-size: 56px; margin-right: 0.35em;">2</strong>¿Qué parte de mi flujo ya lo cubre?</li>
+    <li class="stack__layer" style="--i: 2;"><strong style="font-family: var(--font-display); font-size: 56px; margin-right: 0.35em;">3</strong>¿Cuál es el principio mínimo que me llevo?</li>
+    <li class="stack__layer stack__layer--accent" style="--i: 3;"><strong style="font-family: var(--font-display); font-size: 56px; margin-right: 0.35em;">4</strong>¿Cómo lo pruebo una semana antes de adoptarlo?</li>
+  </ol>
+  <aside class="notes">
+    <p>Estas son las cuatro preguntas. La primera evita adoptar soluciones sin problema. La segunda evita duplicar lo que ya tienes. La tercera te obliga a quedarte con una idea, no con la configuración. La cuarta es la prueba: adóptalo una semana, en pequeño y de forma reversible. Si no puedes contestar alguna, todavía no lo adoptes.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s5-personas" data-session="5" data-block="17" data-title="Cinco personas y un principio de cada una">
+  <h2>Cinco personas, un principio</h2>
+  <table class="lite">
+    <thead><tr><th>Fuente</th><th>Principio</th></tr></thead>
+    <tbody>
+      <tr><td>poteto (pstack)</td><td>Elige el playbook antes de promptear.</td></tr>
+      <tr><td>Matt Pocock</td><td>Alinea el plan antes de codear.</td></tr>
+      <tr><td>midudev</td><td>Instala solo lo que tu stack necesita.</td></tr>
+      <tr><td>Gentleman Programming</td><td>Memoria persistente. Un humano decide commit y push.</td></tr>
+      <tr><td>Brais Moure</td><td>Fundamentos antes de delegar.</td></tr>
+    </tbody>
+  </table>
+  <aside class="notes">
+    <p>Solo tomamos el principio de cada una. poteto (pstack): un router elige uno de 23 playbooks. Gentle-AI: memoria con Engram y el flujo ODD/RDD. Fuentes: github.com/cursor/plugins (pstack) y su espejo github.com/backnotprop/pstack; github.com/mattpocock/skills y aihero.dev; github.com/midudev/autoskills; github.com/Gentleman-Programming/gentle-ai; moure.dev.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s5-antipatron" data-session="5" data-block="17" data-title="Antipatrón: clonar el setup">
+  <span class="warn"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-warning"/></svg>Antipatrón</span>
+  <h2>Clonar el setup de alguien sin entenderlo</h2>
+  <span class="sticker sticker--big c-poison" style="--rot: -2deg;">vibecoding de configuración</span>
+  <div class="flow" role="list" aria-label="Copiar el setup, no saber qué hace, no poder depurarlo">
+    <div class="node node--poison" role="listitem" style="font-size: 36px;">Copias su setup</div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node" role="listitem" style="font-size: 36px;">No sabes qué hace</div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node node--accent" role="listitem" style="font-size: 36px;">Nadie lo puede depurar</div>
+  </div>
+  <aside class="notes">
+    <p>Este es el antipatrón. Copiar el setup de alguien te da reglas, agentes y hooks que no sabes para qué sirven. Cuando algo falla, no sabes qué pieza lo causó ni cómo arreglarlo. Es vibecoding, pero aplicado a la configuración. Lo que sí puedes copiar es una pregunta: ¿qué problema resuelve esta regla?</p>
+  </aside>
+</section>
+
+<section class="slide" id="s5-llevo" data-session="5" data-block="17" data-title="Qué me llevo">
+  <h2>Qué me llevo de un flujo ajeno</h2>
+  <ol class="stack">
+    <li class="stack__layer" style="--i: 0; font-size: 44px; padding: 34px 40px;"><span class="capsule" style="--c: var(--sess); margin-right: 22px;">Principio</span>Una frase, con tus palabras.</li>
+    <li class="stack__layer" style="--i: 0; font-size: 44px; padding: 34px 40px;"><span class="capsule" style="--c: var(--sess); margin-right: 22px;">Lugar</span>Dónde vive en mi flujo.</li>
+    <li class="stack__layer" style="--i: 0; font-size: 44px; padding: 34px 40px;"><span class="capsule" style="--c: var(--sess); margin-right: 22px;">Prueba</span>Una semana, de forma reversible.</li>
+  </ol>
+  <div class="float float--tr" aria-hidden="true"><span class="sticker c-violet rot-pos">Plantilla</span></div>
+  <aside class="notes">
+    <p>Antes de salir de esta diapositiva, escribe tres líneas sobre algo que te haya llamado la atención: el principio en una frase con tus palabras, el lugar donde viviría en tu flujo y la prueba de una semana. Si no cabe en una frase, todavía es un setup, no un principio.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s5-checkin-17" data-session="5" data-block="17" data-title="Repaso: antes de adoptar">
+  <div class="checkin">
+    <p class="checkin__kicker">Pregunta de repaso</p>
+    <h2 class="checkin__q">¿Qué haces antes de adoptar un workflow ajeno?</h2>
+    <ol class="checkin__opts">
+      <li class="checkin__opt"><span class="checkin__letter">A</span>Clonar su configuración</li>
+      <li class="checkin__opt"><span class="checkin__letter">B</span>Instalar su preset completo</li>
+      <li class="checkin__opt"><span class="checkin__letter">C</span>Pasar las 4 preguntas y probarlo una semana</li>
+    </ol>
+    <p class="checkin__answer" data-step>Respuesta: <strong>C</strong>. Copias el principio, no el setup.</p>
+  </div>
+    <aside class="notes">
+    <p>Revela la respuesta después de que el grupo conteste. Insiste en la opción C: probar una semana en lugar de instalar el preset completo. Si alguien elige A, pregúntale qué parte de ese setup podría explicar con sus propias palabras. Si sobra tiempo, pregunta: ¿qué principio de las seis personas aplicarías hoy sin instalar nada?</p>
+  </aside>
+</section>
+
+<section class="slide" id="s5-ejercicio" data-session="5" data-block="18" data-title="Ejercicio práctico">
+  <h2>Ejercicio: aplícalo hoy</h2>
+  <ol class="timeline">
+    <li class="timeline__item"><strong>Fija tu techo</strong><span>Número y ubicación del techo.</span></li>
+    <li class="timeline__item"><strong>Activa una skill</strong><span>La ves activarse.</span></li>
+    <li class="timeline__item"><strong>Haz un pre-test</strong><span>Hallazgos revisados por ti.</span></li>
+    <li class="timeline__item"><strong>Extrae un principio</strong><span>Pasa las 4 preguntas.</span></li>
+  </ol>
+  <div class="callout callout--warn">
+    <span class="callout__icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg></span>
+    <p>Solo dev o staging, datos de prueba.</p>
+  </div>
+  <aside class="notes">
+    <p>Son cuatro mini-tareas independientes; no hace falta hacerlas todas en vivo. Una: fija tu techo de contexto. Si tu harness no tiene opción, anótalo y usa la regla manual del bloque 09. Dos: instala una sola skill de una fuente que conozcas y observa cuándo se activa con una tarea real. Tres: pre-test con Playwright MCP en una URL de dev, nunca producción. Cuatro: extrae un principio y pásalo por las cuatro preguntas. Listo cuando: tienes tu número y sabes dónde se configura; ves al agente cargar la skill cuando la tarea encaja con su descripción; tienes una tabla de hallazgos y la revisaste tú; lo escribes en una frase y pasas las 4 preguntas.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s5-recap" data-session="5" data-block="18" data-title="Mapa del curso">
+  <h2>Mapa del curso</h2>
+  <ol class="stack">
+    <li class="stack__layer" style="--i: 0; display: flex; align-items: center; gap: 28px; padding: 18px 30px;">
+      <span class="sticker c-blue" style="margin: 0; --rot: -2deg;"><strong style="font-size: 52px;">1</strong>El terreno</span>
+      <span>Entorno, harness y reglas.</span>
+    </li>
+    <li class="stack__layer" style="--i: 1; display: flex; align-items: center; gap: 28px; padding: 18px 30px;">
+      <span class="sticker c-poison" style="margin: 0; --rot: 2deg;"><strong style="font-size: 52px;">2</strong>Contexto y tokens</span>
+      <span>Fija tu techo.</span>
+    </li>
+    <li class="stack__layer" style="--i: 2; display: flex; align-items: center; gap: 28px; padding: 18px 30px;">
+      <span class="sticker c-mint" style="margin: 0; --rot: -2deg;"><strong style="font-size: 52px;">3</strong>Herramientas</span>
+      <span>MCP da capacidades; skills, método.</span>
+    </li>
+    <li class="stack__layer" style="--i: 3; display: flex; align-items: center; gap: 28px; padding: 18px 30px;">
+      <span class="sticker c-tangerine" style="margin: 0; --rot: 2deg;"><strong style="font-size: 52px;">4</strong>Calidad</span>
+      <span>QA con agente y revisión.</span>
+    </li>
+    <li class="stack__layer" style="--i: 4; display: flex; align-items: center; gap: 28px; padding: 18px 30px;">
+      <span class="sticker c-violet" style="margin: 0; --rot: -2deg;"><strong style="font-size: 52px;">5</strong>Tu flujo</span>
+      <span>Con criterio, sin clonar.</span>
+    </li>
+  </ol>
+  <aside class="notes">
+    <p>Este es el mapa del curso. Pide que lo recorran de izquierda a derecha y que digan una idea por sesión. Si alguien se atora, regresa a la diapositiva de repaso. Cada color es una sesión: lo verán en la barra de progreso y en la etiqueta de arriba durante toda la presentación. Bloques de cada sesión: 1, 00–04; 2, 05–09; 3, 10–12; 4, 13–15; 5, 16–18.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s5-fin" data-session="5" data-block="18" data-title="Checklist de cierre">
+  <h2>Checklist de cierre</h2>
+  <ol class="stack">
+    <li class="stack__layer" style="--i: 0; display: flex; align-items: flex-start; gap: 0.45em;"><svg class="ico" aria-hidden="true" focusable="false" style="margin-top: 0.12em;"><use href="#i-check"/></svg><span>Sé qué es un techo de contexto.</span></li>
+    <li class="stack__layer" style="--i: 0; display: flex; align-items: flex-start; gap: 0.45em;"><svg class="ico" aria-hidden="true" focusable="false" style="margin-top: 0.12em;"><use href="#i-check"/></svg><span>Sé distinguir MCP de skills.</span></li>
+    <li class="stack__layer" style="--i: 0; display: flex; align-items: flex-start; gap: 0.45em;"><svg class="ico" aria-hidden="true" focusable="false" style="margin-top: 0.12em;"><use href="#i-check"/></svg><span>Sé convertir hallazgos de QA en tests.</span></li>
+    <li class="stack__layer" style="--i: 0; display: flex; align-items: flex-start; gap: 0.45em;"><svg class="ico" aria-hidden="true" focusable="false" style="margin-top: 0.12em;"><use href="#i-check"/></svg><span>Sé revisar código de IA, no solo que compile.</span></li>
+    <li class="stack__layer" style="--i: 0; display: flex; align-items: flex-start; gap: 0.45em;"><svg class="ico" aria-hidden="true" focusable="false" style="margin-top: 0.12em;"><use href="#i-check"/></svg><span>Sé aprender de workflows ajenos sin clonarlos.</span></li>
+  </ol>
+  <aside class="notes">
+    <p>Cierra la sesión con la lista. No es un examen: pregunta cuáles de estas cinco ya pueden hacer y cuál les falta. Lo que falte es lo que practican esta semana. Las cuatro preguntas del filtro son la herramienta que más van a usar después del curso.</p>
+    <p>Checklist completo del curso, para leer si hace falta: Sé qué es un techo de contexto y por qué "más" no es "mejor". Sé distinguir MCP (capacidades) de skills (método). Sé hacer un pre-test con agente y convertir sus hallazgos en tests. Sé revisar código de IA sin confiar en que compiló. Sé aprender de un workflow ajeno sin clonarlo.</p>
+  </aside>
+</section>
+
+<section class="slide cover" id="s5-cierre" data-session="5" data-block="18" data-title="Cierre del curso">
+  <h1 class="cover__title">El agente ejecuta.<br>Tú decides.</h1>
+  <div class="cover__sub">
+    <span class="capsule" style="--c: var(--antidote)">Método, no más IA</span>
+  </div>
+  <p class="credit credit--closing">Creado por <strong>Ulises Millán</strong> · 2026</p>
+
+  <div class="float" style="top: 214px; right: 150px; z-index: 3;" aria-hidden="true">
+    <span class="sticker sticker--tag sticker--big c-poison strike slap" style="--rot: 6deg; --d: 0ms;">vibecoding</span>
+  </div>
+  <div class="float" style="top: 500px; right: 360px; z-index: 4;" aria-hidden="true">
+    <span class="sticker sticker--seal c-antidote slap" style="--rot: -8deg; --d: 220ms;">método</span>
+  </div>
+  <div class="float" style="top: 676px; right: 170px;" aria-hidden="true">
+    <span class="rx">Rx</span>
+  </div>
+  <aside class="notes">
+    <p>Cierre del curso. La idea que quiero que se lleven: el agente ejecuta, tú decides. Método alrededor de la IA, no más IA. Este material lo creó Ulises Millán en 2026. Gracias por llegar hasta aquí. El siguiente paso es elegir una de las cuatro mini-tareas y hacerla esta semana.</p>
+  </aside>
+</section>

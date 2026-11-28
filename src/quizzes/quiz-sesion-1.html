@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Quiz de repaso de la sesión 1: El terreno (bloques 00 a 04). Curso Programar con IA sin vibecodear.">
+<title>Quiz · Sesión 1 — El terreno · Antídoto Vibecoder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&amp;family=Caveat:wght@700&amp;family=Figtree:wght@500..700&amp;family=JetBrains+Mono:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/quiz.css">
+<script>
+  /* Same per-viewer theme as the deck, read only. Storage blocked: follow the system theme. */
+  try {
+    var savedTheme = localStorage.getItem('antidoto-deck-theme');
+    if (savedTheme === 'dark' || savedTheme === 'light') document.documentElement.setAttribute('data-theme', savedTheme);
+  } catch (err) { /* storage blocked */ }
+</script>
+</head>
+<body data-session="1">
+<a class="skip-link" href="#quiz">Ir a las preguntas</a>
+<!-- Icon sprite (hand-drawn, 48-unit grid, round 3-unit strokes in currentColor).
+     Use: <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+     Kept out of display:none on purpose: markers and symbols must stay renderable. -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--outline)"/>
+    </marker>
+  </defs>
+  <symbol id="i-pill" viewBox="0 0 48 48"><g transform="rotate(-45 24 24)"><rect x="5" y="17" width="38" height="14" rx="7"/><path d="M24 17v14"/></g></symbol>
+  <symbol id="i-warning" viewBox="0 0 48 48"><path d="M24 6L44 40H4Z"/><path d="M24 19v10"/><path d="M24 35h.01"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 48 48"><path d="M24 11c-3-4-9-4-11-.5-4 .3-6 3.5-5 7-3 1.5-3.5 5.5-1 8-1.5 3.5 1.5 7.5 5.5 7.5 1.5 3 6.5 3.5 8 .5"/><path d="M24 11c3-4 9-4 11-.5 4 .3 6 3.5 5 7 3 1.5 3.5 5.5 1 8 1.5 3.5-1.5 7.5-5.5 7.5-1.5 3-6.5 3.5-8 .5"/><path d="M24 11v29"/></symbol>
+  <symbol id="i-magnifier" viewBox="0 0 48 48"><circle cx="21" cy="21" r="13"/><path d="M31 31l12 12"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 48 48"><ellipse cx="24" cy="28" rx="10" ry="12"/><circle cx="24" cy="12" r="4"/><path d="M24 20v20M14 22H7M34 22h7M14 34H7M34 34h7M18 17l-4-6M30 17l4-6"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 48 48"><path d="M7 34a17 17 0 1 1 34 0"/><path d="M24 34l9-11"/><circle cx="24" cy="34" r="2.5" fill="currentColor"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 48 48"><rect x="4" y="15" width="34" height="18" rx="4"/><path d="M42 21v6"/><path d="M10 21v6M16 21v6M22 21v6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 48 48"><path d="M24 5l16 6v12c0 10-7 17-16 20C15 40 8 33 8 23V11z"/><path d="M17 24l5 5 9-10"/></symbol>
+  <symbol id="i-robot" viewBox="0 0 48 48"><rect x="9" y="16" width="30" height="22" rx="7"/><path d="M24 16V9"/><circle cx="24" cy="6" r="2.5"/><circle cx="18.5" cy="26" r="2.5" fill="currentColor"/><circle cx="29.5" cy="26" r="2.5" fill="currentColor"/><path d="M19 33h10M4 25v6M44 25v6"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 48 48"><path d="M18 5v10M30 5v10"/><rect x="11" y="15" width="26" height="13" rx="4"/><path d="M24 28v8a6 6 0 0 1-12 0v-3"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 48 48"><path d="M19 5h10"/><path d="M21 5v14L10 37a4 4 0 0 0 3.4 6h21.2A4 4 0 0 0 38 37L27 19V5"/><path d="M15 30h18"/></symbol>
+  <symbol id="i-checklist" viewBox="0 0 48 48"><rect x="7" y="7" width="12" height="12" rx="3"/><path d="M10 13l2 2 3-4"/><path d="M26 13h16"/><rect x="7" y="29" width="12" height="12" rx="3"/><path d="M26 35h16"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 48 48"><path d="M3 24c4-7 11-12 21-12s17 5 21 12c-4 7-11 12-21 12S7 31 3 24z"/><circle cx="24" cy="24" r="6"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 48 48"><circle cx="13" cy="13" r="5"/><circle cx="13" cy="35" r="5"/><path d="M17 16.5L41 36M17 31.5L41 12"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 48 48"><path d="M24 5c7 5 9 12 9 20l-4 6H19l-4-6c0-8 2-15 9-20z"/><circle cx="24" cy="20" r="3"/><path d="M19 31l-6 6M29 31l6 6M21 37l3 6 3-6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 48 48"><rect x="9" y="21" width="30" height="22" rx="5"/><path d="M16 21v-6a8 8 0 0 1 16 0v6"/><path d="M24 30v5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M24 14v10l7 5"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="32" rx="6"/><path d="M13 19l6 5-6 5"/><path d="M24 31h11"/></symbol>
+  <symbol id="i-window" viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="32" rx="6"/><path d="M5 17h38"/><path d="M11 12.5h.01M16 12.5h.01"/></symbol>
+  <symbol id="i-puzzle" viewBox="0 0 48 48"><path d="M9 17h8a4 4 0 1 1 8 0h8v7a4 4 0 1 1 0 8v7H9z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 48 48"><path d="M24 5l5.6 11.6 12.6 1.8-9.1 8.9 2.2 12.6L24 34.3 12.7 40l2.2-12.6-9.1-8.9 12.6-1.8z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 48 48"><path d="M24 41S7 31 7 18.5A8.5 8.5 0 0 1 24 14a8.5 8.5 0 0 1 17 4.5C41 31 24 41 24 41z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 48 48"><path d="M27 5L10 27h12l-3 16 17-22H24z"/></symbol>
+  <symbol id="i-question" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M19 19a5 5 0 1 1 7 4.6c-1.4.6-2 1.6-2 3V28"/><path d="M24 34h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 48 48"><path d="M9 25l9 9L39 13"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 48 48"><path d="M12 12l24 24M36 12L12 36"/></symbol>
+  <symbol id="i-chev-left" viewBox="0 0 48 48"><path d="M30 10L17 24l13 14"/></symbol>
+  <symbol id="i-chev-right" viewBox="0 0 48 48"><path d="M18 10l13 14-13 14"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 48 48"><rect x="6" y="6" width="15" height="15" rx="3"/><rect x="27" y="6" width="15" height="15" rx="3"/><rect x="6" y="27" width="15" height="15" rx="3"/><rect x="27" y="27" width="15" height="15" rx="3"/></symbol>
+  <symbol id="i-notes" viewBox="0 0 48 48"><path d="M10 6h20l8 8v28H10z"/><path d="M18 22h12M18 30h12M18 38h6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 48 48"><path d="M38 30A16 16 0 0 1 18 10a16 16 0 1 0 20 20z"/></symbol>
+</svg>
+
+<div class="q-page">
+  <nav class="q-nav" aria-label="Navegación del quiz">
+    <a class="q-btn" href="diapos.html">← Volver a las diapos</a>
+    <div class="q-nav__group">
+      
+      <span class="q-count">Quiz 1 de 5</span>
+      <a class="q-btn" href="quiz-sesion-2.html">Quiz 2 →</a>
+    </div>
+  </nav>
+
+  <header class="q-hero">
+    <p class="q-chip"><span class="q-chip__num">1</span>Bloques 00 a 04</p>
+    <h1 class="q-title">Quiz · Sesión 1 — El terreno</h1>
+    <p class="q-lead">10 preguntas sobre qué es vibecodear, entornos, terminales, harnesses, reglas de agente y cuándo no inventar. Elige una respuesta, comprueba y lee por qué; el orden de las opciones cambia cada vez.</p>
+    <p class="q-byline">Por Ulises Millán</p>
+  </header>
+
+  <noscript><p class="q-notice">Este quiz necesita JavaScript para comprobar cada respuesta. Ábrelo en un navegador con JavaScript activado.</p></noscript>
+
+  <main id="quiz" class="q-main" tabindex="-1">
+    <section class="q-progress" aria-label="Progreso del quiz">
+      <div class="q-progress__main">
+        <p id="q-progress-text" class="q-progress__text" aria-live="polite">Comprobadas 0 de 10 · 0 aciertos</p>
+        <p id="q-progress-hint" class="q-progress__hint">Comprueba las 10 para ver tu resultado.</p>
+      </div>
+      <button id="q-finish" class="q-btn q-btn--primary" type="button" disabled>Ver resultado</button>
+      <div id="q-bar" class="q-bar" role="progressbar" aria-label="Preguntas comprobadas" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-valuetext="0 de 10"><span class="q-bar__fill"></span></div>
+    </section>
+
+    <section id="q-result" class="q-result" tabindex="-1" aria-labelledby="q-msg" hidden>
+      <div class="q-seal">
+        <span id="q-seal" class="q-seal__score">0/10</span>
+        <span class="q-seal__label">aciertos</span>
+      </div>
+      <div class="q-result__body">
+        <h2 id="q-msg" class="q-result__title"></h2>
+        <p id="q-missed" class="q-result__missed"></p>
+        <p id="q-best" class="q-result__best" hidden></p>
+        <div class="q-result__actions">
+          <button id="q-retry" class="q-btn q-btn--primary" type="button">Reintentar</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="q-list" class="q-list"></div>
+  </main>
+
+  <nav class="q-pager" aria-label="Otros quizzes de la serie">
+    <span aria-hidden="true"></span>
+    <a class="q-pager__card q-pager__card--next" href="quiz-sesion-2.html" style="--card: var(--poison)"><span class="q-pager__dir">Quiz siguiente · Sesión 2 →</span><span class="q-pager__title">Contexto y tokens</span></a>
+  </nav>
+  <footer class="q-foot">Quiz de repaso · Sesión 1 (bloques 00 a 04) · Programar con IA sin vibecodear</footer>
+</div>
+
+<script type="application/json" id="quiz-data">
+{
+  "session": 1,
+  "questions": [
+    {
+      "block": "00",
+      "isNew": false,
+      "prompt": "Según el curso, ¿qué es vibecodear?",
+      "options": [
+        {
+          "text": "Aceptar código de IA porque «funciona a simple vista», sin leerlo ni entenderlo",
+          "correct": true
+        },
+        {
+          "text": "Usar un editor con IA integrada para escribir código más rápido",
+          "correct": false
+        },
+        {
+          "text": "Programar sin escribir tests y confiar en que el código compila",
+          "correct": false
+        },
+        {
+          "text": "Delegar a la IA solo tareas de refactor y revisar el resto a mano",
+          "correct": false
+        }
+      ],
+      "explanation": "Vibecodear es aceptar el resultado sin verificarlo. El curso no pide dejar de usar IA: pide ponerle método."
+    },
+    {
+      "block": "00",
+      "isNew": false,
+      "prompt": "Un compañero quiere mergear código que generó la IA. Dice que «funciona» porque lo probó a ojo. ¿Cuál es el mejor movimiento?",
+      "options": [
+        {
+          "text": "Mergear: si funciona a ojo, ya está bien",
+          "correct": false
+        },
+        {
+          "text": "Pedirle a la misma conversación que confirme que está bien",
+          "correct": false
+        },
+        {
+          "text": "Borrarlo y escribir todo a mano, sin usar IA para nada",
+          "correct": false
+        },
+        {
+          "text": "Leer el diff, correr las pruebas que lo cubren y poder explicar por qué está bien",
+          "correct": true
+        }
+      ],
+      "explanation": "El criterio es poder explicar por qué está bien. Pedirle a la misma conversación que se confirme no es una verificación independiente."
+    },
+    {
+      "block": "00",
+      "isNew": false,
+      "prompt": "Le pides al agente que valide la contraseña de un formulario. Tu pedido no dice el largo mínimo ni si hay que exigir símbolos. ¿Qué debe hacer un agente que sigue el método?",
+      "options": [
+        {
+          "text": "Marcarlo como PENDIENTE, con la pregunta concreta (qué largo mínimo y qué caracteres exige), y preguntarte antes de inventarlo",
+          "correct": true
+        },
+        {
+          "text": "Elegir las reglas que le parezcan más seguras y seguir: lo menciona al final, si acaso",
+          "correct": false
+        },
+        {
+          "text": "Usar los valores más comunes sin preguntarte, para no frenar el avance",
+          "correct": false
+        },
+        {
+          "text": "Terminar la validación y dejar que la revisión posterior decida si está bien",
+          "correct": false
+        }
+      ],
+      "explanation": "Lo que no está declarado no se inventa: el agente lo marca como PENDIENTE con una pregunta concreta. Aceptar lo inventado también es vibecodear."
+    },
+    {
+      "block": "01",
+      "isNew": false,
+      "prompt": "¿Cuál es la recomendación práctica del curso para programar con IA en Windows?",
+      "options": [
+        {
+          "text": "Windows directo, siempre, sin excepciones",
+          "correct": false
+        },
+        {
+          "text": "Una máquina virtual pesada para cada proyecto",
+          "correct": false
+        },
+        {
+          "text": "WSL como base del equipo, y Windows directo solo para tareas puntuales",
+          "correct": true
+        },
+        {
+          "text": "Cualquiera: no hay diferencia práctica entre ellos",
+          "correct": false
+        }
+      ],
+      "explanation": "WSL da el ecosistema Unix (bash, git, node, python) sin dual-boot ni máquina virtual pesada. Windows directo queda para tareas ligeras."
+    },
+    {
+      "block": "02",
+      "isNew": false,
+      "prompt": "¿Qué agrega un multiplexor «agent-aware», como Herdr, frente a uno clásico tipo tmux?",
+      "options": [
+        {
+          "text": "Reemplaza por completo a la terminal donde corres todo",
+          "correct": false
+        },
+        {
+          "text": "Autocompletado inteligente de comandos mientras escribes",
+          "correct": false
+        },
+        {
+          "text": "Muestra el estado de cada agente (working, idle, blocked, done) y coordina varios en paralelo",
+          "correct": true
+        },
+        {
+          "text": "Trae su propio modelo de IA integrado para responder",
+          "correct": false
+        }
+      ],
+      "explanation": "Mantiene paneles y sesiones persistentes como tmux, y además muestra qué agente trabaja, está trabado o terminó."
+    },
+    {
+      "block": "03",
+      "isNew": false,
+      "prompt": "En la analogía del curso, ¿qué hace el harness?",
+      "options": [
+        {
+          "text": "Es el cerebro: el modelo que razona sobre tu pedido",
+          "correct": false
+        },
+        {
+          "text": "Es el cuerpo: da al modelo herramientas, memoria de la conversación e interfaz",
+          "correct": true
+        },
+        {
+          "text": "Es el archivo de reglas que el agente lee al arrancar",
+          "correct": false
+        },
+        {
+          "text": "Es la terminal donde escribes y pegas los comandos",
+          "correct": false
+        }
+      ],
+      "explanation": "Sin harness, el modelo solo conversa en texto: no puede leer tu proyecto ni correr comandos."
+    },
+    {
+      "block": "03",
+      "isNew": false,
+      "prompt": "Tu día vive en el editor. Quieres que el agente vea el archivo abierto y tu selección sin copiar y pegar. ¿Qué tipo de harness conviene?",
+      "options": [
+        {
+          "text": "Una extensión que vive dentro del editor",
+          "correct": true
+        },
+        {
+          "text": "Un CLI en un multiplexor, en otra ventana",
+          "correct": false
+        },
+        {
+          "text": "Un chat web que no tiene acceso a tu proyecto",
+          "correct": false
+        },
+        {
+          "text": "Da igual: el tipo de harness no cambia lo que el agente ve",
+          "correct": false
+        }
+      ],
+      "explanation": "En una extensión, el archivo abierto y la selección son contexto inmediato. En otros tipos de harness tienes que indicarle ese contexto tú."
+    },
+    {
+      "block": "04",
+      "isNew": false,
+      "prompt": "Cada conversación, un compañero repite: «usa pnpm, corre los tests antes de terminar, no toques infra/». ¿Qué conviene?",
+      "options": [
+        {
+          "text": "Seguir repitiéndolo: así no se le olvida al agente",
+          "correct": false
+        },
+        {
+          "text": "Pegarlo en un comentario al final de algún archivo",
+          "correct": false
+        },
+        {
+          "text": "Pedirle al agente que lo memorice para siempre",
+          "correct": false
+        },
+        {
+          "text": "Ponerlo en el archivo de reglas del proyecto (AGENTS.md, CLAUDE.md u otro según tu harness)",
+          "correct": true
+        }
+      ],
+      "explanation": "El harness lee ese archivo al arrancar. Las reglas del equipo dejan de depender de que alguien se acuerde de pedirlas."
+    },
+    {
+      "block": "04",
+      "isNew": false,
+      "prompt": "¿Qué tamaño y contenido recomienda el curso para el archivo de reglas?",
+      "options": [
+        {
+          "text": "Lo más largo posible, para cubrir cada caso que se te ocurra",
+          "correct": false
+        },
+        {
+          "text": "Corto y específico: solo las convenciones reales de este proyecto",
+          "correct": true
+        },
+        {
+          "text": "Un manual de conceptos generales de programación y buenas prácticas",
+          "correct": false
+        },
+        {
+          "text": "Nada: el agente ya conoce las convenciones de tu equipo",
+          "correct": false
+        }
+      ],
+      "explanation": "Veinte líneas con reglas reales se aplican siempre. Trescientas de conceptos generales se ignoran igual de rápido."
+    },
+    {
+      "block": "04",
+      "isNew": false,
+      "prompt": "Ya corregiste dos veces al agente por lo mismo: importar desde una capa que no debía. Está escrito en el archivo de reglas y aun así lo repite. ¿Qué haces?",
+      "options": [
+        {
+          "text": "Repetir la corrección cada vez que aparezca, hasta que el agente lo aprenda",
+          "correct": false
+        },
+        {
+          "text": "Subir la regla un nivel: convertirla en una comprobación automática (test o lint) que falle al correr el proyecto",
+          "correct": true
+        },
+        {
+          "text": "Escribirla en mayúsculas y con más ejemplos dentro del archivo de reglas",
+          "correct": false
+        },
+        {
+          "text": "Dejarlo para la revisión humana, que es el último filtro y lo cazará",
+          "correct": false
+        }
+      ],
+      "explanation": "Una regla escrita se puede ignorar; una comprobación automática no. Si corregiste lo mismo dos veces, la regla pide subir de nivel, no otra corrección."
+    }
+  ]
+}
+</script>
+<script src="assets/quiz.js"></script>
+</body>
+</html>

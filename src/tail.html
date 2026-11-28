@@ -1,0 +1,24 @@
+  </main>
+  <nav class="toolbar" aria-label="Controles de la presentación">
+    <button type="button" class="tool" data-action="prev" aria-label="Diapositiva anterior"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chev-left"/></svg></button>
+    <button type="button" class="tool" data-action="next" aria-label="Diapositiva siguiente"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chev-right"/></svg></button>
+    <button type="button" class="tool" data-action="overview" aria-label="Vista general (O)" aria-haspopup="dialog"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-grid"/></svg></button>
+    <button type="button" class="tool" data-action="notes" aria-label="Notas del orador (N)" aria-haspopup="dialog"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-notes"/></svg></button>
+    <button type="button" class="tool" data-action="theme" aria-label="Cambiar tema claro u oscuro (D)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+  </nav>
+  <div class="counter" id="counter" aria-hidden="true"></div>
+  <p class="sr-only" id="announcer" aria-live="polite"></p>
+  <div class="overlay" id="overview" role="dialog" aria-modal="true" aria-label="Vista general de las diapositivas" hidden>
+    <div class="overview" id="overview-grid"></div>
+  </div>
+  <div class="overlay" id="notes" role="dialog" aria-modal="true" aria-labelledby="notes-title" hidden>
+    <article class="notes-panel">
+      <h2 class="notes-panel__title" id="notes-title"></h2>
+      <div class="notes-panel__body" id="notes-body"></div>
+      <p class="notes-panel__hint">N cierra · ← → cambian de diapositiva</p>
+    </article>
+  </div>
+</div>
+<script src="assets/deck.js"></script>
+</body>
+</html>

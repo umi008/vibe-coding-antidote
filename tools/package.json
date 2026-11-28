@@ -1,0 +1,13 @@
+{
+  "name": "antidoto-deck-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Checks for the Antidoto deck (Playwright-based layout, a11y and engine checks)",
+  "scripts": {
+    "check": "node check-deck.mjs",
+    "check:samples": "node check-deck.mjs --samples"
+  },
+  "dependencies": {
+    "playwright-core": "1.64.0"
+  }
+}

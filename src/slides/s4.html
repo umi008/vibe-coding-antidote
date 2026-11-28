@@ -1,0 +1,392 @@
+<!-- Sesión 4 · Calidad (bloques 13–15). Orden: repaso, bloque 13 (QA con agente), bloque 14 (code review), bloque 15 (señales), fin. -->
+
+<section class="slide slide--top" id="s4-repaso" data-session="4" data-title="Repaso de sesión 3">
+  <h2>Antes de seguir: sesión 3</h2>
+  <div class="stack-col">
+    <div><span class="sticker c-sun sticker--tag sticker--big" style="--rot: -2deg;">¿En qué se diferencia un MCP de una API?</span></div>
+    <div><span class="sticker c-mint sticker--big" style="--rot: 2deg;">¿Qué es una skill, en una frase?</span></div>
+    <div><span class="sticker c-blue sticker--big rot-flat">Caso Safari: ¿qué haces antes de tocar código?</span></div>
+  </div>
+  <aside class="notes">
+    <p>Abre con tres preguntas de la sesión 3. Dales unos segundos y pide respuesta en voz alta. Respuestas: un MCP es un protocolo estándar que expone herramientas a cualquier harness compatible; una API es una integración concreta que alguien programa a mano. Una skill es un procedimiento en markdown que el agente carga cuando la tarea lo pide. En el caso de Safari, el agente pregunta primero qué pasos reproducen el fallo, en qué navegador y si hay un error visible, antes de tocar código.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s4-qa-cuello" data-session="4" data-block="13" data-title="QA: el cuello de botella">
+  <h2>QA llega tarde: el agente pasa primero</h2>
+  <div class="ba">
+    <div class="ba__col">
+      <h3>Antes</h3>
+      <p>QA recibe el build y encuentra bugs tarde; arreglarlos cuesta más.</p>
+    </div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="ba__col ba__col--after">
+      <h3>Ahora</h3>
+      <p>El agente pre-testea tu entorno de dev y entrega hallazgos antes que QA.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Pregunta de entrada: ¿cuándo encuentran los bugs en tu equipo, antes o después de que QA los vea? La mayoría llega tarde. El build sube a dev, QA tiene cola, y cuando el bug aparece ya cuesta más arreglarlo. No es que QA haga mal su trabajo: le llega tarde lo que debió verse antes. Mensaje del bloque: tú no haces nada de QA. Le dices al agente que pruebe el entorno de dev ya desplegado, antes del QA humano. No reemplaza a QA; le entrega hallazgos ordenados. Playwright MCP es un navegador real: abre cualquier URL a la que llegue. No hay un ejemplo oficial de este uso; es una inferencia razonable que conviene probar en tu entorno. Pregunta al grupo: ¿qué bug de la última semana habría aparecido antes con una primera pasada?</p>
+  </aside>
+</section>
+
+<section class="slide slide--top" id="s4-qa-mcp" data-session="4" data-block="13" data-title="Un navegador real, leído como texto">
+  <h2>Un navegador real, leído como texto</h2>
+  <div class="flow" role="list" aria-label="Tu agente, el servidor MCP y el navegador real">
+    <div class="node" role="listitem"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-robot"/></svg> Tu agente</div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node node--accent" role="listitem"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-plug"/></svg> Servidor MCP</div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node node--antidote" role="listitem"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-window"/></svg> Navegador real</div>
+  </div>
+  <div class="callout">
+    <span class="callout__icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg></span>
+    <p>Por defecto lee la página como árbol de accesibilidad: texto estructurado, no imagen.</p>
+  </div>
+  <p class="margin-note">la imagen, solo para lo visual</p>
+  <aside class="notes">
+    <p>Playwright MCP es un servidor MCP. El agente pide acciones (abrir una URL, hacer clic, escribir) y el servidor las ejecuta en un navegador real. Por ser MCP, sirve con cualquier harness que lo hable. Lo importante es cómo lee la página: por defecto usa browser_snapshot, el árbol de accesibilidad, que es texto estructurado. La captura de pantalla (browser_take_screenshot) sirve para chequeos visuales. Requisito: Node 18 o superior. Repositorio: github.com/microsoft/playwright-mcp. Ojo: el propio README recomienda, para agentes de código, la CLI de Playwright con skills (github.com/microsoft/playwright-cli) porque gasta menos tokens; el MCP queda para exploración iterativa y flujos largos. Los guardrails son los mismos en las dos.</p>
+  </aside>
+</section>
+
+<section class="slide slide--top" id="s4-qa-config" data-session="4" data-block="13" data-title="Config de MCP en tu harness">
+  <h2>Un paso: pega la config en tu harness</h2>
+  <pre class="code" tabindex="0" aria-label="Config estándar del servidor MCP de Playwright, en JSON"><code>{
+  "mcpServers": { "playwright": { "command": "npx", "args": ["@playwright/mcp@latest"] } }
+}</code></pre>
+  <table class="lite">
+    <thead><tr><th>Harness</th><th>Cómo lo agregas</th></tr></thead>
+    <tbody>
+      <tr><td>Claude Code</td><td><code>claude mcp add playwright -- npx @playwright/mcp@latest --headless --isolated</code></td></tr>
+      <tr><td>Codex</td><td><code>codex mcp add playwright npx "@playwright/mcp@latest"</code></td></tr>
+      <tr><td>VS Code</td><td><code>code --add-mcp '{"name":"playwright","command":"npx","args":["@playwright/mcp@latest"]}'</code></td></tr>
+      <tr><td>Otros</td><td>Gemini CLI, Cursor, opencode u otro: pega la config estándar en su archivo de MCP.</td></tr>
+    </tbody>
+  </table>
+  <span class="sticker c-sun sticker--tag rot-flat float float--tr">Requiere Node 18+</span>
+  <aside class="notes">
+    <p>Misma config, comandos distintos. Verifica que quedó conectado con el comando de estado de MCP de tu harness. Este bloque JSON es la config estándar, la misma para cualquier harness que hable MCP: ejecuta el servidor de Playwright con npx, en la versión más reciente. Si tu harness declara servidores MCP de otra forma, pega esta misma información en su archivo de MCP. Los flags, si los necesitas, van dentro de args. Pide Node 18 o superior. Claude Code necesita el doble guion (--) para separar los flags del servidor de los de su propia CLI; aquí le pasamos headless e isolated. Codex y VS Code tienen su propio comando. Para Gemini CLI, Cursor, opencode u otro harness, no hay comando de instalación en el README del servidor: pega la config estándar en su archivo de MCP. Si no encuentras la sección, busca «mcp» en su documentación. Pregunta de discusión: ¿dónde guarda hoy tu harness la lista de servidores MCP?</p>
+  </aside>
+</section>
+
+<section class="slide" id="s4-checkin-mcp" data-session="4" data-block="13" data-title="Repaso: cómo lee el agente la página">
+  <div class="checkin">
+    <p class="checkin__kicker">Pregunta de repaso</p>
+    <h2 class="checkin__q">Por defecto, ¿cómo lee el agente la página?</h2>
+    <ol class="checkin__opts">
+      <li class="checkin__opt"><span class="checkin__letter">A</span>Una imagen (screenshot)</li>
+      <li class="checkin__opt"><span class="checkin__letter">B</span>Un árbol de accesibilidad (snapshot)</li>
+      <li class="checkin__opt"><span class="checkin__letter">C</span>El HTML completo, sin procesar</li>
+    </ol>
+    <p class="checkin__answer" data-step>Respuesta: <strong>B</strong>. Texto estructurado; la imagen sirve para chequeos visuales.</p>
+  </div>
+  <aside class="notes">
+    <p>Pausa para repasar. Pide que respondan sin mirar la diapositiva anterior: ¿cómo lee el agente la página por defecto? Respuesta B: el snapshot, un árbol de accesibilidad. Es texto estructurado y es el modo preferido. La imagen sirve para lo visual, como layout o colores. Si alguien elige la imagen, pregúntale cuándo la usaría y deja que lo discuta antes de dar la respuesta.</p>
+  </aside>
+</section>
+
+<section class="slide slide--top" id="s4-qa-prompt" data-session="4" data-block="13" data-title="El ciclo de QA con agente">
+  <h2>Tú dices «testéalo»: el agente hace el ciclo</h2>
+  <p class="lead">Tú miras los fixes y respondes sus preguntas.</p>
+  <pre class="code" tabindex="0" aria-label="Plantilla de prompt para la primera pasada de QA"><code>Abre [URL de dev] y actúa como QA: entra como un usuario que llega por primera vez.
+Regístrate, termina el onboarding y cierra sesión.
+Usa snapshots de accesibilidad; toma screenshots solo para chequeos visuales.
+Registra errores de consola y todo lo que esté roto o sea confuso.
+Detente antes de cualquier acción de pago o borrado.
+Termina con una tabla: paso, esperado, real, severidad.</code></pre>
+  <p class="caption">Plantilla sugerida, no viene de la documentación de Playwright.</p>
+  <div class="flow" role="list" aria-label="Explora, reporta, propone y pregunta, re-prueba">
+    <div class="node" role="listitem">Explora</div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node" role="listitem">Reporta</div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node node--accent" role="listitem">Propone y pregunta</div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node node--antidote" role="listitem">Re-prueba</div>
+  </div>
+  <aside class="notes">
+    <p>Este es el pedido para la primera pasada. Cuatro partes lo hacen funcionar: el agente actúa como QA y entra como alguien que llega por primera vez; usa snapshots; registra errores de consola; y termina con una tabla de hallazgos con severidad. El límite de pagos y borrados va en el mismo prompt. Es una plantilla sugerida, no viene de la documentación de Playwright. Recomienda guardarla y adaptarla por flujo: registro, login, compra. Este es el ciclo que quiero que vean. Tú dices «testéalo». El agente explora, reporta con paso, esperado, real y severidad, propone fixes y te hace preguntas. Después re-prueba para confirmar. Tu trabajo es responder y decidir qué fix aplica. Un fix propuesto no es un fix aplicado: revísalo antes. Cuando re-prueba, compara contra el reporte anterior para ver qué cambió.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s4-qa-piramide" data-session="4" data-block="13" data-title="La pirámide de tests">
+  <div class="split-visual">
+    <div class="stack-col">
+      <h2>Automatiza de abajo hacia arriba</h2>
+      <p>Muchos unit, algunos de integración, pocos E2E. Los E2E son lentos y frágiles.</p>
+    </div>
+    <ol class="stack">
+      <li class="stack__layer stack__layer--accent" style="--i: 2;">E2E: el frontend en el navegador</li>
+      <li class="stack__layer" style="--i: 1;">Integración: backend y API</li>
+      <li class="stack__layer" style="--i: 0;">Unit: funciones aisladas</li>
+    </ol>
+  </div>
+  <aside class="notes">
+    <p>La pirámide clásica: muchos tests unitarios, rápidos y baratos; algunos de integración, que prueban módulos juntos o endpoints; y pocos E2E en navegador, lentos y frágiles. Para tu agente: el frontend se prueba en el navegador (E2E); el backend, con requests reales a la API, revisando status code y forma del payload (integración); la lógica, con unit tests. Automatiza primero los flujos críticos. La forma de la pirámide es una heurística, no una ley.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s4-qa-api" data-session="4" data-block="13" data-title="Backend: pruebas de API">
+  <h2>Backend: pruebas de API con requests reales</h2>
+  <div class="flow" role="list" aria-label="Request real, status y forma del payload, reporte en tabla">
+    <div class="node" role="listitem">Request real</div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node node--accent" role="listitem">Status y forma del payload</div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node node--antidote" role="listitem">Reporte en tabla</div>
+  </div>
+  <pre class="code" tabindex="0" aria-label="Plantilla de prompt para pruebas de API"><code>Llama a los endpoints de [API] con requests reales ([método] [ruta]),
+usando [credencial de prueba].
+Verifica el status code y la forma del payload contra [contrato o documentación].
+Reporta en tabla: endpoint, esperado, real, severidad.
+Solo contra el entorno de prueba.</code></pre>
+  <p class="caption">Plantilla sugerida: cambia cada [corchete] por tu caso.</p>
+  <aside class="notes">
+    <p>Pruebas de backend: el agente llama a los endpoints con requests reales y verifica el status code y la forma del payload contra el contrato o la documentación. Entrega una tabla con endpoint, esperado, real y severidad, igual que el pre-test del frontend. Usa una credencial de prueba y solo el entorno de prueba: aplican los mismos guardrails. Esta es la capa de integración de la pirámide. Pregunta al grupo: ¿qué contrato o documentación de API usa tu equipo para comparar?</p>
+  </aside>
+</section>
+
+<section class="slide slide--top" id="s4-qa-modos" data-session="4" data-block="13" data-title="Dos formas de probar con Playwright, y una opcional">
+  <h2>Dos formas de probar con Playwright, y una opcional</h2>
+  <table class="lite">
+    <thead><tr><th></th><th>MCP exploratorio</th><th>Specs (npx playwright test)</th><th>Agentes de test (opcional)</th></tr></thead>
+    <tbody>
+      <tr><td>Quién decide los pasos</td><td>El agente, en cada corrida</td><td>El archivo de test, siempre igual</td><td>El agente escribe el plan y los tests</td></tr>
+      <tr><td>Para qué</td><td>Descubrir lo que no buscabas</td><td>Regresión y CI</td><td>Generar specs más rápido</td></tr>
+      <tr><td>Resultado</td><td>Reporte del agente</td><td>Pass o fail repetible</td><td>Specs que luego corres con npx playwright test</td></tr>
+    </tbody>
+  </table>
+  <p class="caption">Setup de los agentes: npx playwright init-agents --loop=claude (también vscode, codex y opencode).</p>
+  <span class="sticker c-antidote sticker--pill rot-pos">Se complementan: explorar, fijar y generar</span>
+  <aside class="notes">
+    <p>Dos formas y una opcional, con propósitos distintos. El MCP es exploratorio: el agente decide los pasos en cada corrida y te trae lo que no buscabas. Los specs de npx playwright test son deterministas: mismos pasos, mismo resultado; sirven para regresión y CI. Los agentes de test de Playwright ayudan a generar specs: el planner escribe el plan, el generator escribe los tests y el healer propone parches a los que fallan. Son opcionales; revisa lo que generan como cualquier otro código.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s4-checkin-ci" data-session="4" data-block="13" data-title="Repaso: qué corre en CI">
+  <div class="checkin">
+    <p class="checkin__kicker">Pregunta de repaso</p>
+    <h2 class="checkin__q">¿Qué corre en CI en cada cambio?</h2>
+    <ol class="checkin__opts">
+      <li class="checkin__opt"><span class="checkin__letter">A</span>El agente por MCP, en cada corrida</li>
+      <li class="checkin__opt"><span class="checkin__letter">B</span>npx playwright test, con specs fijos</li>
+      <li class="checkin__opt"><span class="checkin__letter">C</span>Nadie: lo corres a mano</li>
+    </ol>
+    <p class="checkin__answer" data-step>Respuesta: <strong>B</strong>. Pasos fijos, resultado repetible.</p>
+  </div>
+  <aside class="notes">
+    <p>Pregunta de concepto, sin sintaxis. Respuesta B: los specs fijos. Corren igual cada vez, así que el resultado es repetible. El MCP decide pasos distintos en cada corrida y por eso sirve para explorar, no para CI. Si alguien dice que el MCP también puede correr en CI, pregunta qué pasa cuando el agente elige otro camino.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s4-qa-guardrails" data-session="4" data-block="13" data-title="Guardrails">
+  <h2>Guardrails: no negociables</h2>
+  <div class="grid-3">
+    <div class="warn"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-warning"/></svg>Nunca contra producción</div>
+    <div class="warn"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-warning"/></svg>Solo datos de prueba</div>
+    <div class="warn"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-warning"/></svg><span>Limita dominios<br>--allowed-origins</span></div>
+    <div class="warn"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-warning"/></svg><span>Sin credenciales reales<br>Login: --storage-state</span></div>
+    <div class="warn"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-warning"/></svg>Frena antes de pagos o borrados</div>
+    <div class="warn"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-warning"/></svg>Un humano revisa los hallazgos</div>
+  </div>
+  <aside class="notes">
+    <p>Estos son los límites no negociables. Nunca contra producción: solo dev, staging o un entorno de prueba. Solo datos ficticios. Limita dominios con allowed-origins, sabiendo que el README avisa que no es una frontera de seguridad: la defensa real es el entorno de prueba aislado. Nunca pegues credenciales reales en el chat; para login usa storage-state con una cuenta de prueba desechable. Frena antes de pagos o borrados. Y un humano revisa los hallazgos antes de actuar: el agente propone, tú decides. Pregunta: ¿quién en tu equipo tiene acceso a la cuenta de prueba?</p>
+  </aside>
+</section>
+
+<section class="slide" id="s4-qa-permanentes" data-session="4" data-block="13" data-title="De hallazgos a tests permanentes">
+  <h2>De hallazgo a test permanente</h2>
+  <ol class="timeline">
+    <li class="timeline__item" data-step><strong>Bug confirmado</strong><span>Real, no falso positivo.</span></li>
+    <li class="timeline__item" data-step><strong>Test en rojo</strong><span>Un test que falle hoy.</span></li>
+    <li class="timeline__item" data-step><strong>Fix en verde</strong><span>Luego, el fix.</span></li>
+  </ol>
+  <p class="caption">Queda en el repo y corre en CI.</p>
+  <span class="sticker c-sun sticker--tag rot-steep">Un test por hallazgo</span>
+  <aside class="notes">
+    <p>El agente entrega la tabla de hallazgos. Tú confirmas cuáles son bugs reales y descartas falsos positivos. Por cada bug confirmado, primero un test que falle hoy; después, el fix que lo deja en verde. El test queda en el repo y corre en CI. Pide al agente que confirme que el test falla antes de proponer cualquier fix. Pregunta para la charla: ¿por qué un hallazgo del agente todavía no es un test? Porque no es repetible hasta que se congela como test determinista.</p>
+  </aside>
+</section>
+
+<section class="slide slide--top" id="s4-cr-flags" data-session="4" data-block="14" data-title="Cinco red flags del código de IA">
+  <h2>Cinco red flags del código de IA</h2>
+  <table class="lite">
+    <thead><tr><th>Red flag</th><th>Qué buscar</th></tr></thead>
+    <tbody>
+      <tr><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bug"/></svg> Tests tautológicos</td><td>Pasan sin verificar nada, por ejemplo <code>assert result is not None</code>.</td></tr>
+      <tr><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-flask"/></svg> Código nunca ejecutado</td><td>Parece correcto, pero nadie corrió el programa ni el test real.</td></tr>
+      <tr><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-puzzle"/></svg> Dependencias inventadas</td><td>Paquetes que no existen. Hay atacantes que registran esos nombres (slopsquatting).</td></tr>
+      <tr><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-scissors"/></svg> Complejidad innecesaria</td><td>Abstracciones, capas o parámetros que nadie pidió.</td></tr>
+      <tr><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg> Datos inventados</td><td>Métricas o requisitos que nadie declaró. Responde «PENDIENTE: pregunta concreta».</td></tr>
+    </tbody>
+  </table>
+  <span class="sticker c-sun sticker--tag rot-steep">Compila no es «funciona»</span>
+  <aside class="notes">
+    <p>Se ven en el diff, sin ejecutar nada. Tests tautológicos: pregúntate qué fallaría si el código estuviera mal. Código nunca ejecutado: pide la ejecución real, no «se ve bien». Dependencias inventadas: antes de instalar, verifica que el paquete existe, quién lo publica y que es el que crees. Complejidad: si nadie la pidió, quítala. Datos inventados: métricas, requisitos o comportamientos que nadie definió; el agente tapa el hueco con algo plausible. Ante uno, responde PENDIENTE: seguido de una pregunta concreta, por ejemplo «PENDIENTE: ¿qué cuenta como sesión expirada?». Si el código y la spec no coinciden, repórtalo; no lo resuelvas en silencio. El dato: un estudio con 16 modelos midió que al menos 5.2% de los paquetes sugeridos por modelos comerciales y 21.7% por modelos open-source no existen (Spracklen et al., arXiv 2406.10279). Pregunta al grupo: ¿qué dato apareció en la última respuesta de tu agente que nadie te dio?</p>
+  </aside>
+</section>
+
+<section class="slide slide--top" id="s4-cr-subagente" data-session="4" data-block="14" data-title="Que revise alguien sin tu historial">
+  <h2>Que revise alguien sin tu historial</h2>
+  <div class="ba">
+    <div class="ba__col">
+      <h3>Mismo contexto</h3>
+      <p>El agente que escribió tiende a confirmarlo.</p>
+    </div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="ba__col ba__col--after">
+      <h3>Contexto fresco</h3>
+      <p>Un subagente nuevo revisa solo el diff.</p>
+    </div>
+  </div>
+  <p>El gate corre antes de pedir revisión a una persona o a un subagente.</p>
+  <aside class="notes">
+    <p>El agente que escribió el código tiene sesgo de confirmación: tiende a explicar por qué lo que hizo está bien. Un subagente nuevo, sin la conversación previa, revisa el diff final como lo vería alguien de afuera. En tu harness, busca cómo abrir un subagente o una tarea nueva; si no existe, abre una sesión nueva y pásale solo el diff. El humano sigue decidiendo qué entra. Es el mismo principio de un review humano cruzado. El humano sigue decidiendo qué entra.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s4-checkin-cr" data-session="4" data-block="14" data-title="Repaso: por qué no se autorrevisa">
+  <div class="checkin">
+    <p class="checkin__kicker">Pregunta de repaso</p>
+    <h2 class="checkin__q">¿Por qué el agente no debe autorrevisarse?</h2>
+    <ol class="checkin__opts">
+      <li class="checkin__opt"><span class="checkin__letter">A</span>Porque es más lento</li>
+      <li class="checkin__opt"><span class="checkin__letter">B</span>Por sesgo de confirmación: tiende a justificarse</li>
+      <li class="checkin__opt"><span class="checkin__letter">C</span>No puede leer el diff</li>
+    </ol>
+    <p class="checkin__answer" data-step>Respuesta: <strong>B</strong>. Sin contexto fresco, la revisión confirma.</p>
+  </div>
+  <aside class="notes">
+    <p>Pausa. Respuesta B: el sesgo de confirmación. Quien escribió el código tiende a explicar por qué está bien. Un revisor sin contexto cuestiona en lugar de confirmar. Es el mismo sesgo que tenemos al revisar nuestro propio código, por eso conviene un subagente nuevo o una sesión nueva.</p>
+  </aside>
+</section>
+
+<section class="slide slide--top" id="s4-medir-senales" data-session="4" data-block="15" data-title="Medimos el método, no cuánta IA usas">
+  <h2>Medimos el método, no cuánta IA usas</h2>
+  <ol class="stack">
+    <li class="stack__layer" style="--i: 0;"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-scissors"/></svg> Cambios de IA revertidos tras mergear</li>
+    <li class="stack__layer" style="--i: 0;"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg> Tiempo de review: con IA y sin IA</li>
+    <li class="stack__layer" style="--i: 0;"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bug"/></svg> Incidentes ligados a código sin revisar a fondo</li>
+    <li class="stack__layer stack__layer--accent" style="--i: 0;"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg> ¿Confías en lo que generó la IA sin releerlo?</li>
+  </ol>
+  <aside class="notes">
+    <p>Cuatro señales, mirarlas a ojo cada retro, sin dashboard. Revertidos: si suben, el review se está quedando corto. Tiempo de review con y sin IA: si el review de los PRs con IA tarda igual o más que escribir a mano, el método no ahorra, solo movió el trabajo. Incidentes: la señal más dura; rastréalos a código que no se revisó a fondo. Percepción: una pregunta simple en la retro, que dice más que una métrica agregada. No hace falta un dashboard de costos. El objetivo no es medir cuánta IA se usó, sino si el método, con revisión, tests y criterio, se aplica de verdad. El vibecoding disfrazado de velocidad se delata cuando el código crece más rápido que su lectura y nadie sabe qué se probó: velocidad sin método frente a método aplicado. Pregunta al grupo: ¿qué parte de su flujo es método y qué parte es prisa?</p>
+  </aside>
+</section>
+
+<section class="slide" id="s4-gate-comando" data-session="4" data-block="15" data-title="El gate de una palabra">
+  <h2>El gate de una palabra</h2>
+  <p class="lead">Igual en local y CI.</p>
+  <pre class="code" tabindex="0" aria-label="Comando único del gate"><code>make gate</code></pre>
+  <ol class="timeline">
+    <li class="timeline__item" data-step><strong>Instalar</strong><span>Del lockfile.</span></li>
+    <li class="timeline__item" data-step><strong>Lint</strong><span>Código muerto.</span></li>
+    <li class="timeline__item" data-step><strong>Formato</strong><span>Sin debate de estilo.</span></li>
+    <li class="timeline__item" data-step><strong>Tipos</strong><span>Modo estricto.</span></li>
+    <li class="timeline__item" data-step><strong>Pruebas</strong><span>Con cobertura.</span></li>
+    <li class="timeline__item" data-step><strong>Build</strong><span>Solo en frontend.</span></li>
+  </ol>
+  <div class="warn" data-step><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-warning"/></svg>Ningún paso se silencia con <code>|| true</code></div>
+  <aside class="notes">
+    <p>Este es el gate: un solo comando con un solo nombre, el mismo en tu máquina y en CI, así que nadie puede tener un «en mi equipo sí pasa». Recorre el orden en voz alta. Instalar desde el lockfile va primero, para que todos prueben las mismas versiones. Después: lint (código muerto e imports sin usar), formato (cero debate de estilo), tipos en modo estricto (contratos rotos entre funciones) y pruebas con cobertura (comportamiento real, no que compile). El build solo aplica si el proyecto es frontend. Un paso roto corta el gate. Nunca lo silencies con <code>|| true</code>: el gate pasaría en verde sin haber corrido nada real. Ejemplos por stack: ruff o eslint para lint, pyright o tsc para tipos, pytest o vitest para pruebas. Con make, el runner cambia pero el nombre no. Pregunta al grupo: ¿cuántos comandos distintos usa hoy tu equipo para decir que algo está bien?</p>
+  </aside>
+</section>
+
+<section class="slide" id="s4-gate-terminado" data-session="4" data-block="15" data-title="Terminado es gate con salida visible">
+  <h2>«Terminado» es gate con salida visible</h2>
+  <p class="lead">Así cierras cada tarea, con evidencia.</p>
+  <pre class="code" tabindex="0" aria-label="Plantilla del mensaje de cierre"><code>Verde: el gate pasó completo.
+Rojo o pendiente: qué falló o no corrió, y por qué.
+Siguiente paso: una acción concreta.</code></pre>
+  <span class="sticker c-sun sticker--tag rot-steep">Sin salida visible, no hay «terminado»</span>
+  <aside class="notes">
+    <p>Esta es la plantilla del mensaje de cierre. Tres líneas: qué está verde, qué falló o quedó pendiente con su porqué, y el siguiente paso. Pega también la salida visible del gate. Sin esa salida, la tarea no está terminada, aunque el código se vea bien. Pregunta al grupo: ¿cuándo fue la última vez que diste algo por terminado sin correr el gate?</p>
+  </aside>
+</section>
+
+<section class="slide" id="s4-gate-guard" data-session="4" data-block="15" data-title="Guard primero, en rojo">
+  <h2>Guard primero, en rojo</h2>
+  <div class="flow" role="list" aria-label="Escribe el check, míralo en rojo, haz que pase">
+    <div class="node" role="listitem">Escribe el check</div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node node--poison" role="listitem">Míralo en rojo</div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node node--antidote" role="listitem">Haz que pase</div>
+  </div>
+  <p class="caption">Un guard que nunca falló no protege nada.</p>
+  <div class="callout">
+    <span class="callout__icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg></span>
+    <p>Pruébalo también: marca el caso malo e ignora el inocente parecido.</p>
+  </div>
+  <aside class="notes">
+    <p>Un guard es un check automático que impide un error concreto. Ejemplo: un test que falla si el gate contiene <code>|| true</code>. Primero lo escribes y lo ves fallar en rojo; después haces que pase en verde. Un guard que nunca falló puede estar roto sin que lo sepas. Pruébalo también con dos casos: uno que debe marcar y otro parecido que debe ignorar. Ejercicio en vivo: pide que escriban el guard, lo vean en rojo y luego lo pongan en verde.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s4-bugfix-test" data-session="4" data-block="15" data-title="Un bugfix empieza con un test">
+  <h2>Un bugfix empieza con un test</h2>
+  <div class="ba">
+    <div class="ba__col">
+      <h3>Antes</h3>
+      <p>Arreglas a ojo y esperas.</p>
+    </div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="ba__col ba__col--after">
+      <h3>Después</h3>
+      <p>Un test que reproduce el bug, en rojo.</p>
+    </div>
+  </div>
+  <span class="sticker c-antidote sticker--pill rot-pos"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Herméticos: sin red ni orden</span>
+  <p class="margin-note">¿qué test habría fallado antes?</p>
+  <aside class="notes">
+    <p>Antes de tocar el código del bug, escribe un test que lo reproduzca y míralo fallar. Después, el fix lo deja en verde. Así sabes que el arreglo corrige algo real y que no vuelve sin que te enteres. Tests herméticos: no dependen de la red ni del orden en que corren. Si un test necesita la red o el resultado de otro test, no es confiable. Pregunta al grupo: ¿qué test habría fallado antes del último fix que hiciste?</p>
+  </aside>
+</section>
+
+<section class="slide" id="s4-gate-pisos" data-session="4" data-block="15" data-title="Pisos que solo suben">
+  <h2>Pisos que solo suben</h2>
+  <p class="lead">Un piso puede subir. Nunca se baja para pasar el gate.</p>
+  <div class="two-col">
+    <div class="ba__col">
+      <h3>Umbral duro</h3>
+      <p>Bloquea el gate si no se cumple.</p>
+    </div>
+    <div class="ba__col">
+      <h3>Señal blanda</h3>
+      <p>Informa en la revisión; no bloquea.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Separa dos cosas. El umbral duro es un check que bloquea: si no se cumple, el cambio no pasa. La señal blanda informa: se mira en la retro, pero no detiene nada. Regla: un piso solo sube. Si un cambio necesita bajarlo para pasar, el problema es el cambio, no el piso. Los valores concretos los define tu equipo con su propio histórico. Pregunta al grupo: ¿qué check de tu proyecto es umbral duro y cuál es solo señal?</p>
+  </aside>
+</section>
+
+<section class="slide" id="s4-checkin-gate" data-session="4" data-block="15" data-title="Repaso: qué significa terminado">
+  <div class="checkin">
+    <p class="checkin__kicker">Pregunta de repaso</p>
+    <h2 class="checkin__q">¿Qué debe decir tu mensaje de cierre?</h2>
+    <ol class="checkin__opts">
+      <li class="checkin__opt"><span class="checkin__letter">A</span>Solo el diff</li>
+      <li class="checkin__opt"><span class="checkin__letter">B</span>«Listo»</li>
+      <li class="checkin__opt"><span class="checkin__letter">C</span>Qué está verde, qué falló o quedó pendiente, y el siguiente paso</li>
+    </ol>
+    <p class="checkin__answer" data-step>Respuesta: <strong>C</strong>. Sin salida visible, nadie verifica «terminado».</p>
+  </div>
+  <aside class="notes">
+    <p>Pausa para repasar, sin mirar la diapositiva anterior. Respuesta C: el estado de cada parte del gate y el siguiente paso. Un «listo» sin detalle no deja a quien revisa nada que verificar. Si alguien elige A, pregúntale qué pasaría si el diff tuviera un error que las pruebas habrían atrapado.</p>
+  </aside>
+</section>
+
+<section class="slide slide--top" id="s4-fin" data-session="4" data-title="Fin de sesión 4">
+  <h2>Fin de sesión 4</h2>
+  <ol class="timeline">
+    <li class="timeline__item" data-step><strong>Pre-testing</strong><span>El agente prueba y reporta.</span></li>
+    <li class="timeline__item" data-step><strong>Tests fijos</strong><span>Primero un test en rojo, luego el fix.</span></li>
+    <li class="timeline__item" data-step><strong>Código revisado</strong><span>Que compile no basta.</span></li>
+  </ol>
+  <span class="sticker c-violet sticker--pill rot-pos"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-rocket"/></svg>Sesión 5: tu flujo y aprender de otros</span>
+  <p class="margin-note">¿cuál aplicas esta semana?</p>
+  <aside class="notes">
+    <p>Cierra con las tres ideas que deben quedarse: pre-testing con agente, hallazgos convertidos en tests y código de IA revisado sin confiar en que compiló. Pregunta final: ¿cuál aplicarías esta semana? Adelanto de la sesión 5: workflows preempaquetados, cómo aprender de otros sin clonar su configuración y cómo armar tu propio flujo. Antes de la pausa, pide que respondan una de las preguntas de repaso de hoy.</p>
+  </aside>
+</section>
