@@ -36,7 +36,13 @@ const MAX_OPTIONS = 6;
 const MAX_SHARE = 0.4;
 const TOUCH_MIN = 44;
 const EXPLANATION_MAX = 280;
-const BYLINE = 'Por Ulises Millán';
+// Per-language expectations: Spanish quiz-sesion-N.html at the root, English en/quiz-session-N.html.
+const LANG = {
+  es: { file: /quiz-sesion-(\d+)\.html$/, fileLabel: 'quiz-sesion-N.html', session: 'Sesión', byline: 'Por Ulises Millán', deck: 'diapos.html', right: 'Correcto', wrong: 'Incorrecto', of: ' de ' },
+  en: { file: /quiz-session-(\d+)\.html$/, fileLabel: 'quiz-session-N.html', session: 'Session', byline: 'By Ulises Millán', deck: 'slides.html', right: 'Correct', wrong: 'Incorrect', of: ' of ' },
+};
+let L = LANG.es;
+const langOf = (name) => (LANG.en.file.test(name) ? LANG.en : LANG.es);
 const FONT_HOST = /fonts\.(googleapis|gstatic)\.com/;
 const LETTERS = 'ABCDEF';
 
@@ -102,9 +108,10 @@ function stripTags(s) {
 // ---------- static checks (no browser) ----------
 
 function staticChecks(rep, html) {
-  const n = Number(/quiz-sesion-(\d+)\.html$/.exec(rep.name)?.[1]);
+  L = langOf(rep.name);
+  const n = Number(L.file.exec(rep.name)?.[1]);
   rep.session = Number.isInteger(n) ? n : null;
-  record(rep, 'file name is quiz-sesion-N.html with N = 1..5', n >= 1 && n <= 5, rep.name);
+  record(rep, `file name is ${L.fileLabel} with N = 1..5`, n >= 1 && n <= 5, rep.name);
 
   // Look after </head>: embedded CSS/JS comments may mention "<body>" literally.
   const bodyTag = /<body\b[^>]*>/i.exec(html.slice(Math.max(0, html.search(/<\/head>/i))))?.[0] ?? '';
@@ -112,13 +119,13 @@ function staticChecks(rep, html) {
   record(rep, 'body carries data-session = N', Number(bodySession) === n, `data-session=${bodySession ?? 'missing'}`);
 
   const title = stripTags(/<title>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? '');
-  record(rep, `<title> names "Quiz · Sesión ${n}"`, title.includes(`Quiz · Sesión ${n}`), title);
+  record(rep, `<title> names "Quiz · ${L.session} ${n}"`, title.includes(`Quiz · ${L.session} ${n}`), title);
 
   const h1 = stripTags(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(html)?.[1] ?? '');
-  record(rep, `<h1> starts with "Quiz · Sesión ${n} — "`, h1.startsWith(`Quiz · Sesión ${n} — `), h1);
+  record(rep, `<h1> starts with "Quiz · ${L.session} ${n} — "`, h1.startsWith(`Quiz · ${L.session} ${n} — `), h1);
 
-  record(rep, 'byline "Por Ulises Millán" in the header', html.includes(BYLINE));
-  record(rep, 'links back to diapos.html', /href="diapos\.html"/.test(html));
+  record(rep, `byline "${L.byline}" in the header`, html.includes(L.byline));
+  record(rep, `links back to ${L.deck}`, html.includes(`href="${L.deck}"`));
 
   // Delivered quizzes are self-contained (build.mjs embeds assets/); only Google Fonts stay remote.
   const scripts = [...html.matchAll(/<script\b[^>]*\ssrc="([^"]+)"/gi)].map((m) => m[1]);
@@ -316,7 +323,7 @@ async function answerAll(page, data, plan, hooks = {}, from = 0) {
     await page.locator(`[data-q="${i}"] .q-btn--check`).click();
     const after = (await snapshot(page))[i];
     if (!after.feedbackVisible) issues.push(`Q${i + 1} no feedback after Comprobar`);
-    if (after.verdict.startsWith('Correcto') !== (want === 'right')) issues.push(`Q${i + 1} verdict "${after.verdict}" for a ${want} choice`);
+    if (after.verdict === L.right !== (want === 'right')) issues.push(`Q${i + 1} verdict "${after.verdict}" for a ${want} choice`);
     if (!after.why.includes(q.explanation.trim())) issues.push(`Q${i + 1} explanation missing`);
     if (want === 'wrong' && !after.feedbackText.includes(correctText)) issues.push(`Q${i + 1} does not name the correct answer`);
     if (!after.radiosDisabled) issues.push(`Q${i + 1} options still editable after the check`);
@@ -331,9 +338,9 @@ async function answerAll(page, data, plan, hooks = {}, from = 0) {
     if (hooks.afterCheck) await hooks.afterCheck(i);
   }
   const progress = (await page.locator('#q-progress-text').textContent()).replace(/\s+/g, ' ').trim();
-  if (!progress.includes(`${N} de ${N}`)) issues.push(`progress reads "${progress}" after all checks`);
+  if (!progress.includes(`${N}${L.of}${N}`)) issues.push(`progress reads "${progress}" after all checks`);
   if (await page.isDisabled('#q-finish')) issues.push('"Ver resultado" still disabled after all checks');
-  const domHits = (await snapshot(page)).filter((c) => c.verdict.startsWith('Correcto')).length;
+  const domHits = (await snapshot(page)).filter((c) => c.verdict === L.right).length;
   return { domHits, issues };
 }
 
@@ -375,7 +382,7 @@ async function deskFlow(page, rep, data, opts) {
   await shot('desk-full');
 
   const best1 = await page.locator('#q-best').evaluate((el) => ({ shown: !el.hidden && el.getClientRects().length > 0, text: el.textContent.replace(/\s+/g, ' ').trim() }));
-  if (best1.shown) record(rep, 'best score shows this run', best1.text.includes(`${expected1} de ${N}`), best1.text);
+  if (best1.shown) record(rep, 'best score shows this run', best1.text.includes(`${expected1}${L.of}${N}`), best1.text);
   else record(rep, 'best score line hidden (localStorage unavailable?)', false, 'best-score line not visible', 'WARN');
 
   // Reload resets everything.
@@ -401,7 +408,7 @@ async function deskFlow(page, rep, data, opts) {
   record(rep, 'keyboard: Space selects an option and Tab reaches Comprobar', onCheck, onCheck ? '' : 'focus did not reach Comprobar');
   await page.keyboard.press('Enter');
   const kb = (await snapshot(page))[0];
-  const kbOk = !!picked && kb.feedbackVisible && kb.verdict.startsWith(picked.correct ? 'Correcto' : 'Incorrecto');
+  const kbOk = !!picked && kb.feedbackVisible && kb.verdict === (picked.correct ? L.right : L.wrong);
   record(rep, 'keyboard: Enter on Comprobar shows the verdict for the chosen option', kbOk, kb.verdict);
 
   // Run 2: Q1 keyboard result, every other question wrong.
@@ -414,7 +421,7 @@ async function deskFlow(page, rep, data, opts) {
 
   const best2 = await page.locator('#q-best').evaluate((el) => ({ shown: !el.hidden && el.getClientRects().length > 0, text: el.textContent.replace(/\s+/g, ' ').trim() }));
   const bestMax = Math.max(expected1, expected2);
-  if (best2.shown) record(rep, 'best score keeps the highest run', best2.text.includes(`${bestMax} de ${N}`), best2.text);
+  if (best2.shown) record(rep, 'best score keeps the highest run', best2.text.includes(`${bestMax}${L.of}${N}`), best2.text);
 
   // Retry resets and reshuffles.
   const ordersBefore = (await snapshot(page)).map((c) => c.texts.join('|'));
@@ -424,7 +431,7 @@ async function deskFlow(page, rep, data, opts) {
     !(await page.locator('#q-result').isVisible()) && sRetry.every((c) => !c.feedbackVisible && c.checked === 0 && !c.checkEnabled) &&
       (await page.isDisabled('#q-finish')));
   const progress = (await page.locator('#q-progress-text').textContent()).replace(/\s+/g, ' ').trim();
-  record(rep, 'retry resets the progress text', progress.includes(`0 de ${N}`), progress);
+  record(rep, 'retry resets the progress text', progress.includes(`0${L.of}${N}`), progress);
   const ordersAfter = sRetry.map((c) => c.texts.join('|'));
   const changed = ordersBefore.filter((v, i) => v !== ordersAfter[i]).length;
   record(rep, 'retry reshuffles the options', changed >= 1, `${changed} of ${N} questions reordered`);
@@ -541,6 +548,7 @@ async function main() {
         continue;
       }
       try {
+        L = langOf(rep.name);
         await browserChecks(browser, rep, data, opts);
       } catch (err) {
         record(rep, 'browser run completes', false, firstLine(err));

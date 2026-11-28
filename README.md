@@ -1,120 +1,126 @@
-# Programar con IA sin vibecodear
+# Vibe Coding Antidote
 
-**Un curso de 5 sesiones para usar agentes de IA con método, no a ciegas.**
-Por Ulises Millán · 2026
+### Coding with AI Without Vibe Coding
 
-[![Ver el video del curso](assets/promo-poster.jpg)](https://umi008.github.io/programar-con-ia-sin-vibecodear/antidoto-promo-share.mp4)
+🇬🇧 English · 🇪🇸 [Leer en español](README.es.md)
 
-▶ [Ver el video (44 s)](https://umi008.github.io/programar-con-ia-sin-vibecodear/antidoto-promo-share.mp4) · 🖥️ [Abrir las diapositivas](https://umi008.github.io/programar-con-ia-sin-vibecodear/diapos.html) · 📄 [Curso en PDF](Programar-con-IA-sin-vibecodear.pdf) · 📑 [Diapositivas en PDF](Diapositivas.pdf)
+**A 5-session course on using AI coding agents with a method, not blindly.**
+By Ulises Millán · 2026
+
+[![Watch the course trailer](assets/promo-poster.jpg)](https://umi008.github.io/vibe-coding-antidote/antidoto-promo-share.mp4)
+
+▶ [Watch the trailer (44 s, Spanish captions)](https://umi008.github.io/vibe-coding-antidote/antidoto-promo-share.mp4) · 🖥️ [Open the slides](https://umi008.github.io/vibe-coding-antidote/en/slides.html) · 📘 [Read the course](en/course.md)
 
 ---
 
-## ¿Qué es "vibecodear"?
+## What is "vibe coding"?
 
-Aceptar lo que la IA genera porque *funciona a simple vista*: sin leerlo, sin entenderlo y sin un método para verificarlo.
+Accepting whatever the AI generates because it *looks like it works*: without reading it, without understanding it, and without a method to verify it.
 
-El problema no es usar IA. Es usarla **sin control**:
+Using AI is not the problem. Using it **without control** is:
 
-- No sabes qué pasó realmente (¿leyó el código real o alucinó?).
-- No sabes si lo que quedó es correcto o solo *parece* correcto.
-- Los bugs aparecen tarde, cuando deshacer ya es caro.
-- El conocimiento se queda en el historial del chat, no en el equipo.
+- You don't know what actually happened (did it read the real code, or hallucinate?).
+- You can't tell whether the result is correct or only *looks* correct.
+- Bugs show up late, when undoing them is expensive.
+- The knowledge stays in a chat history, not in your team.
 
-Este curso no trata de *usar más IA*. Trata de **poner método alrededor de la IA**: elegir bien tu harness, entender qué le mandas y cuánto te cuesta, darle las herramientas correctas y automatizar el criterio de calidad para que el control no dependa de tu memoria.
+This course is not about *using more AI*. It's about **putting a method around AI**: picking the right harness, understanding what you send and what it costs you, giving the agent the right tools, and automating your quality bar so control doesn't depend on remembering to ask for it.
 
-## Para quién es
+## Who it's for
 
-Público de nivel mixto: desde quien todavía no usa IA para programar hasta quien ya trabaja a diario con un agente en la terminal o en el IDE.
+Mixed levels: from people who don't use AI to code yet, to people who already work daily with an agent in the terminal or the IDE.
 
-## Temario
+## Syllabus
 
-| Sesión | Tema | Lo que te llevas |
+| Session | Topic | What you take away |
 | --- | --- | --- |
-| **1** | El terreno | Elegir entorno y harness, y dejar las reglas del proyecto en un archivo que el agente lee solo. |
-| **2** | Contexto y tokens | El historial viaja completo en cada mensaje: compacta o empieza de cero a tiempo, y fija un techo de contexto con evidencia. |
-| **3** | Herramientas del agente | MCP da capacidades externas, las skills dan método, y un flujo real combina ambos. |
-| **4** | Calidad | El agente hace la primera pasada de QA; tú revisas, congelas lo valioso como test y mides si el método funciona. |
-| **5** | Tu flujo | Elige workflows con criterio y aprende de otros copiando el principio, no el setup. |
+| **1** | The Groundwork | Choose your environment and harness, and put the project rules in a file the agent reads on its own. |
+| **2** | Context and Tokens | The whole history travels with every message: compact or start fresh in time, and set a context ceiling backed by evidence. |
+| **3** | Agent Tools | MCP adds external capabilities, skills add method, and a real workflow combines both. |
+| **4** | Quality | The agent does the first QA pass; you review, freeze what's valuable as a test, and measure whether the method works. |
+| **5** | Your Workflow | Pick workflows with judgment, and learn from others by copying the principle, not the setup. |
 
 <details>
-<summary><b>Los 19 bloques</b></summary>
+<summary><b>All 19 blocks</b></summary>
 
-**Sesión 1 — El terreno**
-- 00 · Por qué este curso: qué es "vibecodear"
-- 01 · Entornos de trabajo
-- 02 · Terminales y multiplexor
-- 03 · AI harnesses: qué son y tipos
-- 04 · Reglas de agente: `CLAUDE.md` / `AGENTS.md`
+**Session 1 — The Groundwork**
+- 00 · Why this course: what "vibe coding" is
+- 01 · Work environments
+- 02 · Terminals and multiplexers
+- 03 · AI harnesses: what they are and their types
+- 04 · Agent rules: `CLAUDE.md` / `AGENTS.md`
 
-**Sesión 2 — Contexto y tokens**
-- 05 · Cómo funciona una conversación con IA
+**Session 2 — Context and Tokens**
+- 05 · How a conversation with AI works
 - 06 · Tokens: input, output, cache
-- 07 · Contexto: cuándo compactar y cuándo empezar sesión nueva
-- 08 · El umbral del contexto: más no siempre es mejor
-- 09 · Tu techo de contexto
+- 07 · Context: when to compact and when to start a fresh session
+- 08 · The context threshold: more isn't always better
+- 09 · Your context ceiling
 
-**Sesión 3 — Herramientas del agente**
-- 10 · MCP vs API + MCPs recomendados
-- 11 · Skills: qué son y cómo elegirlas
-- 12 · Ejemplos de flujos: cómo interactúan MCP y skills
+**Session 3 — Agent Tools**
+- 10 · MCP vs API + recommended MCPs
+- 11 · Skills: what they are and how to choose them
+- 12 · Workflow examples: how MCP and skills interact
 
-**Sesión 4 — Calidad**
-- 13 · QA con agente: Playwright MCP
-- 14 · Code review de código generado por IA
-- 15 · Cómo saber si está funcionando
+**Session 4 — Quality**
+- 13 · QA with an agent: Playwright MCP
+- 14 · Code review of AI-generated code
+- 15 · How to know it's working
 
-**Sesión 5 — Tu flujo**
-- 16 · Workflows preempaquetados y cómo encontrar el tuyo
-- 17 · Aprende de otros, no los clones
-- 18 · Tu flujo: ejercicio, recap y cierre
+**Session 5 — Your Workflow**
+- 16 · Prepackaged workflows and how to find yours
+- 17 · Learn from others, don't clone them
+- 18 · Your workflow: exercise, recap and wrap-up
 
-**Anexo** · Catálogo de 38 skills
+**Appendix** · Catalog of 38 skills
 
 </details>
 
-## Material
+## Materials
 
-| Qué | Archivo | Abrir |
+| What | English | Español |
 | --- | --- | --- |
-| Curso completo (texto) | [`curso-ia-sin-vibecodear.md`](curso-ia-sin-vibecodear.md) | [PDF](Programar-con-IA-sin-vibecodear.pdf) |
-| Diapositivas | [`diapos.html`](diapos.html) | [En línea](https://umi008.github.io/programar-con-ia-sin-vibecodear/diapos.html) · [PDF](Diapositivas.pdf) |
-| Quiz sesión 1 | [`quiz-sesion-1.html`](quiz-sesion-1.html) | [En línea](https://umi008.github.io/programar-con-ia-sin-vibecodear/quiz-sesion-1.html) |
-| Quiz sesión 2 | [`quiz-sesion-2.html`](quiz-sesion-2.html) | [En línea](https://umi008.github.io/programar-con-ia-sin-vibecodear/quiz-sesion-2.html) |
-| Quiz sesión 3 | [`quiz-sesion-3.html`](quiz-sesion-3.html) | [En línea](https://umi008.github.io/programar-con-ia-sin-vibecodear/quiz-sesion-3.html) |
-| Quiz sesión 4 | [`quiz-sesion-4.html`](quiz-sesion-4.html) | [En línea](https://umi008.github.io/programar-con-ia-sin-vibecodear/quiz-sesion-4.html) |
-| Quiz sesión 5 | [`quiz-sesion-5.html`](quiz-sesion-5.html) | [En línea](https://umi008.github.io/programar-con-ia-sin-vibecodear/quiz-sesion-5.html) |
+| Full course (text) | [`en/course.md`](en/course.md) | [`curso-ia-sin-vibecodear.md`](curso-ia-sin-vibecodear.md) · [PDF](Programar-con-IA-sin-vibecodear.pdf) |
+| Slides | [Online](https://umi008.github.io/vibe-coding-antidote/en/slides.html) | [En línea](https://umi008.github.io/vibe-coding-antidote/diapos.html) · [PDF](Diapositivas.pdf) |
+| Quiz · Session 1 | [Online](https://umi008.github.io/vibe-coding-antidote/en/quiz-session-1.html) | [En línea](https://umi008.github.io/vibe-coding-antidote/quiz-sesion-1.html) |
+| Quiz · Session 2 | [Online](https://umi008.github.io/vibe-coding-antidote/en/quiz-session-2.html) | [En línea](https://umi008.github.io/vibe-coding-antidote/quiz-sesion-2.html) |
+| Quiz · Session 3 | [Online](https://umi008.github.io/vibe-coding-antidote/en/quiz-session-3.html) | [En línea](https://umi008.github.io/vibe-coding-antidote/quiz-sesion-3.html) |
+| Quiz · Session 4 | [Online](https://umi008.github.io/vibe-coding-antidote/en/quiz-session-4.html) | [En línea](https://umi008.github.io/vibe-coding-antidote/quiz-sesion-4.html) |
+| Quiz · Session 5 | [Online](https://umi008.github.io/vibe-coding-antidote/en/quiz-session-5.html) | [En línea](https://umi008.github.io/vibe-coding-antidote/quiz-sesion-5.html) |
 
-Las diapositivas y los quizzes son HTML autocontenidos: descárgalos y ábrelos en el navegador, sin instalar nada.
+Slides and quizzes are self-contained HTML files: download one and open it in your browser, nothing to install. Press **N** in the slides for speaker notes and **O** for the overview.
 
-## Estructura del repo
+## Repository layout
 
 ```text
 .
-├── curso-ia-sin-vibecodear.md   # Texto del curso (fuente de verdad del contenido)
-├── diapos.html                  # Diapositivas generadas (no editar a mano)
-├── quiz-sesion-{1..5}.html      # Quizzes generados (no editar a mano)
+├── en/                          # English build: course.md, slides.html, quiz-session-N.html
+├── curso-ia-sin-vibecodear.md   # Spanish course text (source of truth for content)
+├── diapos.html                  # Spanish slides (generated, don't edit by hand)
+├── quiz-sesion-{1..5}.html      # Spanish quizzes (generated, don't edit by hand)
 ├── src/
-│   ├── slides/                  # Fuente de cada sesión
-│   ├── quizzes/                 # Fuente de cada quiz
-│   └── KIT.md                   # Componentes disponibles para las diapositivas
-├── assets/                      # Tema, motor del deck e imágenes
-├── build.mjs                    # Genera diapos.html y los quizzes
-└── tools/                       # Checks de layout, accesibilidad y quizzes
+│   ├── slides/  quizzes/        # Spanish sources
+│   ├── en/                      # English sources (same structure)
+│   └── KIT.md                   # Slide component kit
+├── assets/                      # Theme, deck and quiz engines, images
+├── build.mjs                    # Builds slides and quizzes for both languages
+└── tools/                       # Layout, accessibility and quiz checks
 ```
 
-## Compilar
+## Build
 
-Solo necesitas Node.js. El build no tiene dependencias.
+Only Node.js is needed. The build has no dependencies.
 
 ```bash
-node build.mjs                    # regenera diapos.html y los quizzes
+node build.mjs                    # rebuild slides and quizzes in Spanish and English
+node build.mjs --lang en          # one language only (es | en)
 
-# Checks (usan Playwright)
+# Checks (Playwright)
 cd tools && npm install && cd ..
-node tools/check-deck.mjs         # debe terminar con 0 WARN / 0 FAIL
-node tools/check-quiz.mjs         # todos los quizzes en PASS
+node tools/check-deck.mjs --file en/slides.html   # must end with 0 WARN / 0 FAIL
+node tools/check-quiz.mjs --file en/quiz-session-1.html
 ```
 
 ---
 
-Hecho por **Ulises Millán**.
+Made by **Ulises Millán**.

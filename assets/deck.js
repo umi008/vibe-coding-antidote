@@ -20,6 +20,7 @@
   var progressBar = document.querySelector('.progress__bar');
   var counter = document.getElementById('counter');
   var announcer = document.getElementById('announcer');
+  var EN = /^en\b/i.test(document.documentElement.lang || '');
   var overview = document.getElementById('overview');
   var overviewGrid = document.getElementById('overview-grid');
   var notesOverlay = document.getElementById('notes');
@@ -111,7 +112,7 @@
       num.textContent = block;
       chip.appendChild(num);
     }
-    chip.appendChild(document.createTextNode(session === '0' ? 'Introducción' : 'Sesión ' + session));
+    chip.appendChild(document.createTextNode(session === '0' ? (EN ? 'Introduction' : 'Introducción') : (EN ? 'Session ' : 'Sesión ') + session));
 
     progressBar.style.setProperty('--p', String((index + 1) / slides.length));
     counter.textContent = pad(index + 1) + ' / ' + pad(slides.length);
@@ -240,7 +241,7 @@
   function renderNotes() {
     var s = slides[index];
     var source = s.querySelector('.notes');
-    notesTitle.textContent = 'Notas · ' + (s.getAttribute('data-title') || '');
+    notesTitle.textContent = (EN ? 'Notes · ' : 'Notas · ') + (s.getAttribute('data-title') || '');
     notesBody.innerHTML = source ? source.innerHTML : '<p>Esta diapositiva no tiene notas.</p>';
   }
 

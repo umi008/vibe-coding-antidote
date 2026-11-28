@@ -1,0 +1,539 @@
+<section class="slide" id="s1-hook" data-session="1" data-block="00" data-title="Did you read it before accepting it">
+  <div class="split-visual">
+    <div>
+      <h1>Did you read it before accepting it?</h1>
+      <p class="lead">Your agent writes 300 lines. You run them and it “works”.</p>
+    </div>
+    <div>
+      <span class="sticker c-poison sticker--tag sticker--big rot-steep">works at a glance</span>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Open with an honest question: how many of you have accepted AI code because it looked fine and ran. Let them think about it in silence, no hands up.</p>
+    <p>That is the trap. This course is not about using more AI, but about using it with control. Session 1 is the groundwork: environment, terminal, harness and agent rules.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s1-vibecoding" data-session="1" data-block="00" data-title="Vibe coding versus method">
+  <h2>Vibe coding versus method</h2>
+  <div class="versus">
+    <article class="versus__side versus__side--poison">
+      <h3 class="versus__title">Vibe coding</h3>
+      <ul>
+        <li>You accept without reading</li>
+        <li>Nobody knows what happened</li>
+        <li>Bugs show up late</li>
+      </ul>
+    </article>
+    <div class="versus__vs" aria-hidden="true">vs</div>
+    <article class="versus__side versus__side--antidote">
+      <h3 class="versus__title">Method</h3>
+      <ul>
+        <li>You define scope and criteria</li>
+        <li>You review and test every change</li>
+        <li>Knowledge stays with the team</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="notes">
+    <p>Vibe coding means accepting what the AI generates because it “works at a glance”, without reading it or being able to explain why it is right. According to the course document, Andrej Karpathy coined the term in February 2025.</p>
+    <p>Method is not distrusting AI. It is defining the scope up front, reviewing every change and testing it. Ask the group: what happened the last time something looked right and wasn't?</p>
+  </aside>
+</section>
+
+<section class="slide" id="s1-antidotos" data-session="1" data-block="00" data-title="Quick antidotes">
+  <h2>Every poison has its antidote</h2>
+  <div class="stack-col">
+    <div class="flow">
+      <span class="sticker c-poison sticker--tag rot-steep">I paste the error and retry</span>
+      <span class="flow__arrow" aria-hidden="true"></span>
+      <span class="sticker c-antidote sticker--pill sticker--big rot-flat" data-step><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>You debug with method</span>
+    </div>
+    <div class="flow">
+      <span class="sticker c-poison sticker--tag rot-pos">I trust it: it compiles</span>
+      <span class="flow__arrow" aria-hidden="true"></span>
+      <span class="sticker c-antidote sticker--pill sticker--big rot-flat" data-step><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>You test before you trust</span>
+    </div>
+    <div class="flow">
+      <span class="sticker c-poison sticker--tag rot-flat">I repeat the same rules</span>
+      <span class="flow__arrow" aria-hidden="true"></span>
+      <span class="sticker c-antidote sticker--pill sticker--big rot-steep" data-step><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Rules in a file</span>
+    </div>
+    <div class="flow">
+      <span class="sticker c-poison sticker--tag rot-pos">I don't know what the AI sees</span>
+      <span class="flow__arrow" aria-hidden="true"></span>
+      <span class="sticker c-antidote sticker--pill sticker--big rot-flat" data-step><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>You know what context you send</span>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Each row is a vibe coding poison and its antidote. No need to memorize them: they map the blocks that follow. Show the poison first and ask which one they recognize in their own work.</p>
+    <p>Then reveal the antidote with the spacebar. All four are ideas we will develop: debugging, testing, project rules and context.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s1-pendiente" data-session="1" data-block="00" data-title="If it isn't stated, don't make it up">
+  <h2>If it isn't stated, don't make it up</h2>
+  <div class="ba">
+    <div class="ba__col"><h3>Vibe coding</h3><p>The agent fills the gap and you <strong>accept what it made up</strong>.</p></div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="ba__col ba__col--after"><h3>Method</h3><p>It writes PENDING and a concrete question.</p></div>
+  </div>
+  <pre class="code" tabindex="0" aria-label="Agent response with a PENDING question"><code>PENDING: how many failed attempts lock the login?</code></pre>
+  <p class="caption">If code and spec don't match, report it. Don't resolve it silently.</p>
+  <aside class="notes">
+    <p>When something isn't stated (a requirement, a metric, a behavior), the agent shouldn't make it up. The honest move is to write PENDING and a concrete question, so someone decides.</p>
+    <p>This ties back to vibe coding: an invented attempt limit nobody asked for passes the test at a glance and ends up in production. Ask the group: what detail did your agent make up that nobody asked for?</p>
+    <p>If the code and the spec don't match, don't decide silently. Report it and leave the question in writing.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s1-evidencia" data-session="1" data-block="00" data-title="What the evidence says">
+  <h2>Speed is felt; results are measured</h2>
+  <div class="grid-3">
+    <article class="node" style="display: grid; gap: 16px; align-content: start; padding: 40px 36px; border-radius: 28px;">
+      <strong style="font-size: 96px; line-height: 1;">19%</strong>
+      <p>slower with AI, while believing they were faster.</p>
+    </article>
+    <article class="node" style="display: grid; gap: 16px; align-content: start; padding: 40px 36px; border-radius: 28px;">
+      <strong style="font-size: 96px; line-height: 1;">1.7×</strong>
+      <p>more issues in AI-written PRs.</p>
+    </article>
+    <article class="node" style="display: grid; gap: 16px; align-content: start; padding: 40px 36px; border-radius: 28px;">
+      <strong style="font-size: 96px; line-height: 1;">12.3%</strong>
+      <p>of lines copy-pasted; it was 8.3% in 2021.</p>
+    </article>
+  </div>
+  <p class="caption">METR, CodeRabbit and GitClear, 2025.</p>
+  <aside class="notes">
+    <p>Three measurements, with their source. METR, 2025: in a controlled experiment with expert developers in their own repos, using AI made tasks take 19% longer, and they believed they had been 20% faster (arxiv.org/abs/2507.09089). In February 2026 the same team said AI likely does speed things up today, but that their data is very weak evidence of how much (metr.org/blog/2026-02-24-uplift-update). Say it in full: the finding is not "AI makes you slow", it is "your feeling is not a measurement".</p>
+    <p>CodeRabbit, 2025: across 470 open source pull requests, AI-written ones had 10.83 issues per PR versus 6.45 for human-written ones (coderabbit.ai/blog/state-of-ai-vs-human-code-generation-report). GitClear, 2025: across 211 million changed lines, refactored code fell from 25% in 2021 to under 10% in 2024, and copy-paste rose from 8.3% to 12.3% (gitclear.com/ai_assistant_code_quality_2025_research).</p>
+    <p>The DORA 2025 report sums it up: AI amplifies what the team already is, the good and the bad (dora.dev/research/2025/dora-report). None of them says "don't use AI". Ask: which of these three effects have you seen on your team?</p>
+  </aside>
+</section>
+
+<section class="slide" id="s1-terminos" data-session="1" data-block="00" data-title="Three terms you will hear">
+  <h2>Three terms you will hear</h2>
+  <table class="lite">
+    <thead><tr><th>Term</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td>Agentic engineering</td><td>Directing agents that write the code, with oversight and no compromise on quality.</td></tr>
+      <tr><td>Context engineering</td><td>Deciding what goes into the model's context and what stays out.</td></tr>
+      <tr><td>Comprehension debt</td><td>The gap between the code that exists and the code someone understands.</td></tr>
+    </tbody>
+  </table>
+  <p class="margin-note">the opposite of vibe coding</p>
+  <aside class="notes">
+    <p>Vocabulary for reading what gets published today. Agentic engineering is the name Andrej Karpathy proposed in February 2026, a year after coining "vibe coding": agents that write the code, with a person who supervises and doesn't compromise on quality. It is what this course teaches (x.com/karpathy/status/2019137879310836075).</p>
+    <p>Context engineering: deciding what goes into the context and what doesn't; that is session 2 (anthropic.com/engineering/effective-context-engineering-for-ai-agents). Comprehension debt, from Addy Osmani, March 2026: the gap between the code that exists and the code someone on the team truly understands; it grows with every review approved without understanding (addyosmani.com/blog/comprehension-debt).</p>
+  </aside>
+</section>
+
+<section class="slide" id="s1-entornos" data-session="1" data-block="01" data-title="Four environments">
+  <h2>Four environments to run your harness</h2>
+  <div class="two-col">
+    <div class="callout">
+      <span class="callout__icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-plug"/></svg></span>
+      <div><h3>WSL</h3><p>Real Linux inside Windows.</p></div>
+    </div>
+    <div class="callout">
+      <span class="callout__icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-terminal"/></svg></span>
+      <div><h3>Native Linux</h3><p>Where most harnesses get tested first.</p></div>
+    </div>
+    <div class="callout">
+      <span class="callout__icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-puzzle"/></svg></span>
+      <div><h3>macOS</h3><p>Native Unix terminal, nearly the same as Linux.</p></div>
+    </div>
+    <div class="callout">
+      <span class="callout__icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-window"/></svg></span>
+      <div><h3>Plain Windows</h3><p>Workable for one-off, light tasks.</p></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Four common environments. WSL is real Linux inside Windows: the whole Unix ecosystem without dual-booting or a heavy virtual machine. Native Linux is the reference, where almost everything is developed and tested first.</p>
+    <p>macOS is a native Unix terminal and in practice runs almost everything Linux does. Plain Windows was the most troublesome for years. That partly changed, and we cover it on the next slide.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s1-windows" data-session="1" data-block="01" data-title="Plain Windows changed">
+  <h2>Plain Windows changed, partly</h2>
+  <p class="margin-note">since June 2026</p>
+  <div class="ba">
+    <div class="ba__col"><h3>Before</h3><p>No WSL: no bash, no Unix binaries.</p></div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="ba__col ba__col--after"><h3>Now</h3><p>Coreutils for Windows (ls, grep, find) via winget.</p></div>
+  </div>
+  <div class="callout">
+    <span class="callout__icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span>
+    <p>WSL is still the team's most solid default.</p>
+  </div>
+  <aside class="notes">
+    <p>In June 2026 Microsoft released Coreutils for Windows, still in preview: native versions of ls, cat, cp, grep, find and xargs. You install it with winget install Microsoft.Coreutils, no WSL or Cygwin. It doesn't include sed or awk. Source: learn.microsoft.com/en-us/windows/core-utils/overview.</p>
+    <p>It is not a full Unix environment. There is no bash, no apt, no whole ecosystem. Even so, the basic commands are no longer the barrier they were. For the team, WSL remains the default.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s1-checkin-entornos" data-session="1" data-block="01" data-title="Recap: environment on Windows">
+  <div class="checkin">
+    <p class="checkin__kicker">Recap question</p>
+    <h2 class="checkin__q">On Windows, what is the most solid default?</h2>
+    <ol class="checkin__opts">
+      <li class="checkin__opt"><span class="checkin__letter">A</span>Plain Windows, without WSL</li>
+      <li class="checkin__opt"><span class="checkin__letter">B</span>WSL: real Linux inside Windows</li>
+      <li class="checkin__opt"><span class="checkin__letter">C</span>Just PowerShell, nothing else</li>
+    </ol>
+    <p class="checkin__answer" data-step>Answer: <strong>B</strong>. Real Linux, no heavy virtual machine.</p>
+  </div>
+  <aside class="notes">
+    <p>Ask for an answer out loud before revealing. If someone picks A, ask which task feels easiest on plain Windows: it is usually a one-off task, which is exactly what it is good for.</p>
+    <p>Follow-up question: do you use plain Windows for anything today? If so, what kind of task?</p>
+  </aside>
+</section>
+
+<section class="slide" id="s1-terminal" data-session="1" data-block="02" data-title="Terminal and multiplexer">
+  <div class="split-visual">
+    <div>
+      <h2>Terminal and multiplexer</h2>
+      <p>The terminal is the window. The multiplexer lives inside it.</p>
+      <p class="caption">Example terminals: Warp and PowerShell.</p>
+    </div>
+    <ol class="stack">
+      <li class="stack__layer" style="--i: 0;">Terminal: the window with a shell inside</li>
+      <li class="stack__layer" style="--i: 1;">Multiplexer: panes and persistent sessions</li>
+      <li class="stack__layer stack__layer--accent" style="--i: 2;">Your agents, each in its own pane</li>
+    </ol>
+  </div>
+  <aside class="notes">
+    <p>The terminal is the window with a shell inside. The multiplexer is a layer inside that window: panes and sessions that stay alive even if you close the window.</p>
+    <p>It makes sense when you work with several agents in parallel. Warp and PowerShell are example terminals. For the multiplexer, the next slide shows Herdr.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s1-herdr" data-session="1" data-block="02" data-title="Herdr sees your agents">
+  <div class="split-visual">
+    <div>
+      <h2>Herdr sees your agents</h2>
+      <ul>
+        <li>Panes and persistent sessions, like tmux</li>
+        <li>Runs inside your terminal: WezTerm, iTerm2 or Kitty</li>
+        <li>Shows each agent's status</li>
+      </ul>
+      <span class="sticker c-mint sticker--tag rot-pos">agent-aware</span>
+    </div>
+    <figure class="shot">
+      <div class="shot__frame"><img src="assets/herdr.jpg" alt="Screenshot of Herdr with four agents in the sidebar, each with its status: working, idle, blocked and done"></div>
+      <figcaption>Herdr screenshot: four agents with their status in view.</figcaption>
+    </figure>
+  </div>
+  <aside class="notes">
+    <p>Herdr is not a generic tmux. It is agent-aware: besides panes and sessions, it shows each agent's status in its pane. The screenshot has four: one working, one idle, one stuck and one finished.</p>
+    <p>Ask the group: if you had three agents in parallel, how would you know which one needs your attention without checking every pane?</p>
+  </aside>
+</section>
+
+<section class="slide" id="s1-estados" data-session="1" data-block="02" data-title="Agent states in Herdr">
+  <h2>Four states that tell you where to look</h2>
+  <div class="two-col">
+    <div class="node node--accent"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg> <strong>working</strong> busy; let it run.</div>
+    <div class="node"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg> <strong>idle</strong> resting, no active task.</div>
+    <div class="node node--poison"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-warning"/></svg> <strong>blocked</strong> stuck; it needs you.</div>
+    <div class="node node--antidote"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> <strong>done</strong> finished; review the result.</div>
+  </div>
+  <div class="callout">
+    <span class="callout__icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg></span>
+    <p>A done is not evidence: review what changed before accepting it.</p>
+  </div>
+  <aside class="notes">
+    <p>Working: still busy, leave it. Idle: no active task. Blocked: it is stuck and needs you, so it is the first thing you check. Done: it finished, and it is time to review the result.</p>
+    <p>Tie it to the method: don't accept a done without looking at what changed. An agent saying it finished is not evidence that the change is right.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s1-checkin-terminal" data-session="1" data-block="02" data-title="Recap: multiplexer">
+  <div class="checkin">
+    <p class="checkin__kicker">Recap question</p>
+    <h2 class="checkin__q">What does a multiplexer add that a terminal doesn't?</h2>
+    <ol class="checkin__opts">
+      <li class="checkin__opt"><span class="checkin__letter">A</span>A nicer-looking window</li>
+      <li class="checkin__opt"><span class="checkin__letter">B</span>Persistent panes and agent status</li>
+      <li class="checkin__opt"><span class="checkin__letter">C</span>Replacing the AI model</li>
+    </ol>
+    <p class="checkin__answer" data-step>Answer: <strong>B</strong>. They stay alive when you close the window.</p>
+  </div>
+  <aside class="notes">
+    <p>The answer is the concept, not a command. The multiplexer adds persistent panes and agent status. It doesn't improve the window or replace the model.</p>
+    <p>If someone picks A, ask what advantage they see in a multiplexer over a single window. That shows whether they understood the difference between terminal and multiplexer.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s1-harness" data-session="1" data-block="03" data-title="The harness is the model's body">
+  <h2>The harness is the model's body</h2>
+  <div class="flow" role="list" aria-label="The model thinks, the harness acts, your project changes">
+    <div class="node" role="listitem" style="display: grid; justify-items: center; gap: 18px; padding: 44px 36px;">
+      <svg class="ico" aria-hidden="true" focusable="false" style="width: 120px; height: 120px;"><use href="#i-brain"/></svg>
+      <strong>Model</strong>
+      <span class="caption">Reasons and decides</span>
+    </div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node node--accent" role="listitem" style="display: grid; justify-items: center; gap: 18px; padding: 44px 36px;">
+      <svg class="ico" aria-hidden="true" focusable="false" style="width: 120px; height: 120px;"><use href="#i-robot"/></svg>
+      <strong>Harness</strong>
+      <span class="caption">Tools, memory, interface</span>
+    </div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node node--antidote" role="listitem" style="display: grid; justify-items: center; gap: 18px; padding: 44px 36px;">
+      <svg class="ico" aria-hidden="true" focusable="false" style="width: 120px; height: 120px;"><use href="#i-window"/></svg>
+      <strong>Your project</strong>
+      <span class="caption">Files, commands, web</span>
+    </div>
+  </div>
+  <p>Without a harness, the model only chats in plain text.</p>
+  <aside class="notes">
+    <p>The harness is the application that wraps the model. It gives it tools to read and write files, run commands and search the web, plus conversation memory and an interface.</p>
+    <p>The model is the brain: it reasons and decides what to do. There is no universally best harness. It depends on where you spend your day and what kind of task you do.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s1-tipos-cli-tui" data-session="1" data-block="03" data-title="Harness types: CLI and TUI">
+  <h2>Harness types: CLI and TUI</h2>
+  <div class="two-col">
+    <figure class="shot shot--compact">
+      <div class="shot__frame"><img src="assets/CLI.png" alt="Screenshot of a console tool: text with usage, options and a list of commands"></div>
+      <figcaption><strong>CLI:</strong> text commands, one after another.</figcaption>
+    </figure>
+    <figure class="shot shot--compact">
+      <div class="shot__frame"><img src="assets/TUI.png" alt="Screenshot of a system monitor in the terminal, with CPU, memory, disk and service panels"></div>
+      <figcaption><strong>TUI:</strong> interactive panels inside the terminal.</figcaption>
+    </figure>
+  </div>
+  <aside class="notes">
+    <p>CLI: text commands, one after another. Quick to chain and script. TUI: an interactive interface inside the terminal, with panels and live state. Neither one leaves the terminal.</p>
+    <p>Examples from the course list: opencode, pi, Claude Code, Oh My Pi and Kilo Code. You will also find Codex CLI, Gemini CLI and Copilot CLI. Claude Code is one among several. Ask: which of your tasks fits a CLI best?</p>
+  </aside>
+</section>
+
+<section class="slide" id="s1-tipos-gui-ext" data-session="1" data-block="03" data-title="Harness types: GUI and extension">
+  <h2>Harness types: GUI and extension</h2>
+  <div class="two-col">
+    <figure class="shot shot--compact">
+      <div class="shot__frame"><img src="assets/GUI_cropped.jpg" alt="Screenshot of a desktop app for agents: tabs, chat box and active tasks"></div>
+      <figcaption><strong>GUI:</strong> windows, buttons and panels outside the terminal.</figcaption>
+    </figure>
+    <figure class="shot shot--compact">
+      <div class="shot__frame"><img src="assets/Kilocode.jpg" alt="Screenshot of an agent inside an editor: chat panel on the left and code on the right"></div>
+      <figcaption><strong>Extension:</strong> the agent lives inside the editor.</figcaption>
+    </figure>
+  </div>
+  <aside class="notes">
+    <p>GUI: a desktop application with windows and panels. Its learning curve is lower if you don't live in the terminal. Extension: the agent lives inside the editor, so the open file and the selection are immediate context.</p>
+    <p>Examples from the document: opencode has a GUI mode; Kilo Code and Claude Code have a VSCode extension. Cursor is a special case: a full editor with the agent built in. The choice depends on your day-to-day, not on which one is "the best".</p>
+  </aside>
+</section>
+
+<section class="slide" id="s1-checkin-harness" data-session="1" data-block="03" data-title="Recap: what the harness adds">
+  <div class="checkin">
+    <p class="checkin__kicker">Recap question</p>
+    <h2 class="checkin__q">What does the harness add that the model doesn't have?</h2>
+    <ol class="checkin__opts">
+      <li class="checkin__opt"><span class="checkin__letter">A</span>Reasoning about your code</li>
+      <li class="checkin__opt"><span class="checkin__letter">B</span>Tools, chat memory and an interface</li>
+      <li class="checkin__opt"><span class="checkin__letter">C</span>A bigger model</li>
+    </ol>
+    <p class="checkin__answer" data-step>Answer: <strong>B</strong>. Without a harness, the model only chats.</p>
+  </div>
+  <aside class="notes">
+    <p>What the harness adds is access to tools, conversation memory and an interface. Reasoning about the code is the model's job, which is why A is not the answer.</p>
+    <p>C doesn't describe what the harness does in your session. If someone hesitates, ask what would happen if they removed the tools: the model would keep chatting, but it wouldn't touch anything.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s1-reglas" data-session="1" data-block="04" data-title="What the rules file is">
+  <h2>What the rules file is</h2>
+  <p class="lead">Your harness reads it on startup: your conventions, written once.</p>
+  <div class="ba">
+    <div class="ba__col"><h3>300 lines</h3><p>General programming theory. It gets ignored.</p></div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="ba__col ba__col--after"><h3>20 lines</h3><p>The project's real conventions. Always applied.</p></div>
+  </div>
+  <p class="margin-note">which is your file?</p>
+  <aside class="notes">
+    <p>It is the file a harness reads automatically on startup. It holds the project's conventions: language, quality gates, code conventions and what not to do. Without it, every conversation starts from scratch and you repeat the rules. With it, they are the default behavior: the agent doesn't depend on someone remembering to ask. Flow: you open a session, the harness reads the file and works with your rules.</p>
+    <p>A 300-line file of general theory gets ignored as fast as it is read. Twenty lines with the project's real conventions are always applied. The criterion is not more rules, but rules the agent can use on every task. Ask: which of your rules is real and which is generic advice nobody applies?</p>
+  </aside>
+</section>
+
+<section class="slide" id="s1-nombres" data-session="1" data-block="04" data-title="Same concept, different name">
+  <h2>Same concept, different name</h2>
+  <table class="lite">
+    <thead><tr><th>File</th><th>Who reads it</th></tr></thead>
+    <tbody>
+      <tr><td><code>AGENTS.md</code></td><td>Open standard: opencode, Codex, Cursor and others</td></tr>
+      <tr><td><code>CLAUDE.md</code></td><td>Claude Code (also reads <code>AGENTS.md</code> if this one is missing)</td></tr>
+      <tr><td><code>.cursor/rules/</code></td><td>Cursor</td></tr>
+      <tr><td><code>.clinerules</code></td><td>Cline</td></tr>
+    </tbody>
+  </table>
+  <p class="margin-note">the concept is the same</p>
+  <aside class="notes">
+    <p>AGENTS.md is an open standard that since December 2025 lives in the Agentic AI Foundation, under the Linux Foundation; opencode, Codex, Cursor and others read it. CLAUDE.md is read by Claude Code, which since v2.1.277 also reads AGENTS.md when there is no CLAUDE.md. Cursor also uses .cursor/rules/ (formerly .cursorrules), and Cline uses .clinerules. If your team uses several harnesses, a single AGENTS.md avoids duplicating the text. Sources: agents.md and code.claude.com/docs/en/memory.</p>
+    <p>Check your harness's documentation to confirm the exact name it looks for and where. If your harness reads none of these, put the same rules in the file it does use.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s1-estructura" data-session="1" data-block="04" data-title="Typical structure">
+  <h2>Typical structure: short and concrete</h2>
+  <pre class="code" tabindex="0" aria-label="Example eight-line rules file"><code># Project conventions
+## Stack
+- Backend: Python + FastAPI. Tests: pytest.
+## Rules
+- Never push directly to main; always branch + PR.
+- Every behavior change comes with a test.
+## Out of scope
+- Don't touch infra/ unless asked.</code></pre>
+  <p class="caption">Example from one project. Swap the stack and rules for your own.</p>
+  <aside class="notes">
+    <p>A short example with one project's conventions: stack, rules and what not to touch. Each line answers something the agent would get wrong if nobody told it.</p>
+    <p>Ask each person to say theirs out loud. If they don't fit in about 20 lines, they are probably too general for the agent to use.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s1-indice" data-session="1" data-block="04" data-title="The rules file is an index">
+  <div class="split-visual">
+    <div class="stack-col">
+      <h2>The rules file is an index</h2>
+      <ul>
+        <li><strong>One pattern, one shape:</strong> copy the example.</li>
+        <li><strong>One fact, one owner:</strong> a single source of truth.</li>
+        <li><strong>Stop and ask:</strong> when something isn't stated.</li>
+      </ul>
+      <p class="caption">AGENTS.md or CLAUDE.md, depending on your harness</p>
+    </div>
+    <pre class="code" tabindex="0" aria-label="Short rules file template that points to the standards"><code># Project rules
+Stack: see docs/stack.md
+Tests: see docs/tests.md
+Pattern: copy features/example
+Config: single source in config/
+## Stop and ask
+- Changes to infra/
+- Anything the spec doesn't define</code></pre>
+  </div>
+  <aside class="notes">
+    <p>The rules file is not a manual. It is a short index that points to the standards instead of repeating them. Three principles: one pattern, one shape (if an example already exists, copy it, don't reinvent it); one fact, one owner (a single source of truth, everything else links to it); and a "Stop and ask" section with the cases where the agent must stop.</p>
+    <p>In the example, the stack lives in docs/stack.md and the file only points to it. The file name depends on your harness (AGENTS.md, CLAUDE.md or another); the content is the same. Ask: which rule in your file repeats something that already lives in another document?</p>
+  </aside>
+</section>
+
+<section class="slide" id="s1-escala" data-session="1" data-block="04" data-title="Enforcement ladder">
+  <h2>Raise the rule, not the patch</h2>
+  <ol class="stack">
+    <li class="stack__layer" style="--i: 0;"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg> <strong>Architecture:</strong> error impossible by design</li>
+    <li class="stack__layer" style="--i: 1;"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-flask"/></svg> <strong>Lint, types, tests, hooks:</strong> fail on their own</li>
+    <li class="stack__layer stack__layer--accent" style="--i: 2;"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-robot"/></svg> <strong>Rules and skills:</strong> can be ignored. Your file lives here.</li>
+    <li class="stack__layer" style="--i: 3;"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg> <strong>Human review:</strong> last resort</li>
+  </ol>
+  <div class="callout">
+    <span class="callout__icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg></span>
+    <p>Fixed the same thing twice? Move it up a level.</p>
+  </div>
+  <aside class="notes">
+    <p>From strongest to weakest: architecture (the error is impossible by design: layers, types, boundaries); static analysis, tests and hooks (lint, types and structure tests that fail on their own; a hook is a script of yours that the harness runs on an event, for example before using a tool, and that the agent cannot ignore); rules and skills (an agent can ignore them); human review (last resort).</p>
+    <p>Rule of thumb: if you fixed the same thing twice, it is not a patch. It is a rule, and it should move up a level. Each level costs more effort, so move up only when the error repeats. Ask: what repeated error do you have today that could become impossible?</p>
+  </aside>
+</section>
+
+<section class="slide" id="s1-escala-ejercicio" data-session="1" data-block="04" data-title="Exercise: move a rule up">
+  <h2>Exercise: move a rule in your file up</h2>
+  <div class="flow" role="list" aria-label="Pick a rule, say which level it lives at and move it up a level">
+    <div class="node" role="listitem">Pick a rule</div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node node--accent" role="listitem">Name its level</div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node node--antidote" role="listitem">Move it up a level</div>
+  </div>
+  <div class="callout" data-step>
+    <span class="callout__icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg></span>
+    <p>“Don't touch infra/” goes from text to a test that fails if a change touches it.</p>
+  </div>
+  <aside class="notes">
+    <p>Two-minute exercise. Pick a rule from your file, say which level it lives at and how you would move it up one step. Ask them to say it out loud.</p>
+    <p>The example on screen: a rule written as text becomes a failing test. If a rule can't move up, let it stay in human review and say so: that is also a valid answer. If no rule moves up, ask whether they are generic advice.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s1-cero-comentarios" data-session="1" data-block="04" data-title="Zero comments, zero suppressions">
+  <h2>Zero comments, zero suppressions</h2>
+  <div class="versus">
+    <article class="versus__side versus__side--poison">
+      <h3 class="versus__title">Avoid</h3>
+      <ul>
+        <li>Comments: they go stale without warning</li>
+        <li>Suppressions: they hide the signal (noqa, eslint-disable)</li>
+      </ul>
+    </article>
+    <div class="versus__vs" aria-hidden="true">vs</div>
+    <article class="versus__side versus__side--antidote">
+      <h3 class="versus__title">Do</h3>
+      <ul>
+        <li>The why goes in names, tests or docs</li>
+        <li>If you can't fix the cause, ask</li>
+      </ul>
+    </article>
+  </div>
+  <p class="caption">Docstrings only on the public API.</p>
+  <aside class="notes">
+    <p>This is a team convention, not a universal law: you can adopt it or adapt it. The rule: zero comments in the code; the why goes in names, tests or docs; docstrings only on the public API.</p>
+    <p>Why: a comment goes stale without anything failing. A suppression (noqa, type: ignore, eslint-disable, fmt: off) is also a comment, and it hides the signal the linter was giving you. If you can't fix the cause, stop and ask a person instead of suppressing. Ask the group: what do you lose when you add a suppression?</p>
+  </aside>
+</section>
+
+<section class="slide" id="s1-cero-aplicacion" data-session="1" data-block="04" data-title="How it gets enforced">
+  <h2>A rule without a guard is a wish</h2>
+  <div class="flow" role="list" aria-label="You write the rule, a test or lint guards it, the error teaches the why">
+    <div class="node" role="listitem">Written rule</div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node node--accent" role="listitem">Test or lint guards it</div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node node--antidote" role="listitem">The error teaches</div>
+  </div>
+  <pre class="code" tabindex="0" aria-label="Example error from a guard against suppressions"><code>error: suppression in src/module.py (noqa)
+Zero suppressions: fix the cause or ask.</code></pre>
+  <div class="callout callout--warn">
+    <span class="callout__icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-warning"/></svg></span>
+    <p>Trade-off: public API docs stay. Legacy code needs a migration plan.</p>
+  </div>
+  <aside class="notes">
+    <p>A written rule without a guard depends on someone remembering. There are two ways to enforce it: a test that scans the code for the tokens (noqa, type: ignore, eslint-disable, fmt: off), or a custom lint rule whose message teaches the rule, like the one on screen.</p>
+    <p>Honest trade-off: public API documentation stays, because it is a contract. Legacy code needs a migration plan; if you turn the guard on all at once, it will fail across all existing code. It is a team convention: adopt it with that plan.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s1-checkin-reglas" data-session="1" data-block="04" data-title="Recap: what you lose with a suppression">
+  <div class="checkin">
+    <p class="checkin__kicker">Recap question</p>
+    <h2 class="checkin__q">What do you lose when you add a suppression (noqa, type: ignore, eslint-disable)?</h2>
+    <ol class="checkin__opts">
+      <li class="checkin__opt"><span class="checkin__letter">A</span>Nothing: it only silences false positives</li>
+      <li class="checkin__opt"><span class="checkin__letter">B</span>You hide the signal; the problem remains</li>
+      <li class="checkin__opt"><span class="checkin__letter">C</span>Lint run speed</li>
+    </ol>
+    <p class="checkin__answer" data-step>Answer: <strong>B</strong>. Nobody warns you.</p>
+  </div>
+  <aside class="notes">
+    <p>Ask for an answer before revealing. The answer is B: the suppression fixes nothing, it only turns off the warning. The problem is still there and the linter no longer tells you. That is why the criterion is to fix the cause or ask, not suppress.</p>
+    <p>If someone picks A, ask what false positives the project has: a suppression also silences real errors, not just false ones. If they pick C, clarify that suppressing doesn't change lint speed; what changes is that nobody warns you.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s1-fin" data-session="1" data-title="End of session 1">
+  <h2>End of session 1</h2>
+  <div class="grid-3">
+    <span class="sticker c-antidote sticker--tag rot-steep">Choose environment and harness with judgment</span>
+    <span class="sticker c-blue sticker--tag rot-pos">Watch your agents' status</span>
+    <span class="sticker c-sun sticker--tag rot-flat">Rules in a file the agent reads on its own</span>
+  </div>
+  <span class="capsule" style="--c: var(--poison)">Session 2: context and tokens</span>
+  <p>Why does every message resend the whole history?</p>
+  <aside class="notes">
+    <p>Three ideas to take away: choose environment and harness with judgment, watch the status of your parallel agents, and keep the project rules in a file the agent reads on its own.</p>
+    <p>Homework before the next session: if your project has no rules file, write one of about 20 lines with real conventions. Next session: context and tokens.</p>
+  </aside>
+</section>

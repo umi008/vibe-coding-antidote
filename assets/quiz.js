@@ -9,6 +9,37 @@
   'use strict';
 
   var LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+  var EN = /^en\b/i.test(document.documentElement.lang || '');
+  // UI strings per page language (<html lang>): Spanish by default, English for lang="en".
+  var T = EN ? {
+    loadError: 'Could not load the quiz: check the quiz-data block on this page.',
+    block: 'Block ', newBlock: 'New block', question: function (n, t) { return 'Question ' + n + ' of ' + t + ': '; },
+    pick: 'Pick an answer to check it.', check: 'Check', ready: 'Ready. Now check your answer.',
+    checked: function (d, t, h) { return 'Checked ' + d + ' of ' + t + ' · ' + h + (h === 1 ? ' correct' : ' correct'); },
+    of: function (d, t) { return d + ' of ' + t; },
+    allDone: 'Done. You can see your result now.', checkAll: function (t) { return 'Check all ' + t + ' to see your result.'; },
+    yourHit: 'You got it', correctTag: 'Correct', yourPick: 'Your pick', right: 'Correct', wrong: 'Incorrect',
+    answer: function (x) { return 'Correct answer: “' + x + '”'; },
+    review: function (b) { return 'Review blocks ' + b + ' before the next session.'; }, noMiss: 'Not a single miss: you got everything.',
+    best: function (b, t) { return 'Your best score: ' + b + ' of ' + t + '.'; },
+    perfect: 'Perfect session. Now apply it to your next change.', great: 'Great job. Review what you missed and keep going.',
+    good: 'On track. A quick review of the missed blocks and you are set.', low: 'No big deal: that is what the recap is for. Go back to the blocks and retry.',
+    and: ' and '
+  } : {
+    loadError: 'No se pudo cargar el quiz: revisa el bloque quiz-data de esta página.',
+    block: 'Bloque ', newBlock: 'Bloque nuevo', question: function (n, t) { return 'Pregunta ' + n + ' de ' + t + ': '; },
+    pick: 'Elige una respuesta para comprobarla.', check: 'Comprobar', ready: 'Lista. Ahora comprueba tu respuesta.',
+    checked: function (d, t, h) { return 'Comprobadas ' + d + ' de ' + t + ' · ' + h + (h === 1 ? ' acierto' : ' aciertos'); },
+    of: function (d, t) { return d + ' de ' + t; },
+    allDone: 'Listo. Ya puedes ver tu resultado.', checkAll: function (t) { return 'Comprueba las ' + t + ' para ver tu resultado.'; },
+    yourHit: 'Tu acierto', correctTag: 'Correcta', yourPick: 'Tu elección', right: 'Correcto', wrong: 'Incorrecto',
+    answer: function (x) { return 'Respuesta correcta: «' + x + '»'; },
+    review: function (b) { return 'Repasa los bloques ' + b + ' antes de la siguiente sesión.'; }, noMiss: 'Ni un fallo: pasaste todo.',
+    best: function (b, t) { return 'Tu mejor marca: ' + b + ' de ' + t + '.'; },
+    perfect: 'Sesión perfecta. Ahora aplícalo en tu próximo cambio.', great: 'Muy bien. Repasa lo que fallaste y sigue.',
+    good: 'Vas bien. Un repaso de los bloques fallidos y listo.', low: 'Nada grave: para eso es el repaso. Vuelve a los bloques y reintenta.',
+    and: ' y '
+  };
   var SVG_NS = 'http://www.w3.org/2000/svg';
 
   var dataEl = document.getElementById('quiz-data');
@@ -56,7 +87,7 @@
   }
 
   function showError() {
-    var notice = el('p', { class: 'q-notice', role: 'alert' }, 'No se pudo cargar el quiz: revisa el bloque quiz-data de esta página.');
+    var notice = el('p', { class: 'q-notice', role: 'alert' }, T.loadError);
     if (listEl) listEl.appendChild(notice);
   }
 
@@ -111,9 +142,9 @@
     return -1;
   }
 
-  function joinSpanish(items) {
+  function joinList(items) {
     if (items.length <= 1) return items.join('');
-    return items.slice(0, -1).join(', ') + ' y ' + items[items.length - 1];
+    return items.slice(0, -1).join(', ') + T.and + items[items.length - 1];
   }
 
   // ---------- state ----------
@@ -148,12 +179,12 @@
     var hintId = 'q' + n + '-hint';
     var fieldset = el('fieldset', { class: 'q-card', 'data-q': String(qi) });
 
-    var meta = el('span', { class: 'q-meta' }, [el('span', { class: 'capsule' }, 'Bloque ' + q.block)]);
-    if (q.isNew) meta.appendChild(el('span', { class: 'sticker sticker--pill c-sun q-new' }, 'Bloque nuevo'));
+    var meta = el('span', { class: 'q-meta' }, [el('span', { class: 'capsule' }, T.block + q.block)]);
+    if (q.isNew) meta.appendChild(el('span', { class: 'sticker sticker--pill c-sun q-new' }, T.newBlock));
     var legend = el('legend', null, [
       meta,
       el('span', { class: 'q-prompt' }, [
-        el('span', { class: 'sr-only' }, 'Pregunta ' + n + ' de ' + total + ': '),
+        el('span', { class: 'sr-only' }, T.question(n, total)),
         q.prompt
       ])
     ]);
@@ -175,8 +206,8 @@
       ]));
     });
 
-    var hint = el('p', { class: 'q-hint', id: hintId }, 'Elige una respuesta para comprobarla.');
-    var check = el('button', { type: 'button', class: 'q-btn q-btn--check', disabled: '' }, 'Comprobar');
+    var hint = el('p', { class: 'q-hint', id: hintId }, T.pick);
+    var check = el('button', { type: 'button', class: 'q-btn q-btn--check', disabled: '' }, T.check);
     check.addEventListener('click', function () { onCheck(qi); });
     var actions = el('div', { class: 'q-actions' }, [hint, check]);
     var feedback = el('div', { class: 'q-feedback', role: 'status', tabindex: '-1', hidden: '' });
@@ -190,15 +221,14 @@
 
   function updateProgress() {
     var done = state.checkedCount;
-    progressText.textContent = 'Comprobadas ' + done + ' de ' + total + ' · ' + state.hits +
-      (state.hits === 1 ? ' acierto' : ' aciertos');
+    progressText.textContent = T.checked(done, total, state.hits);
     bar.style.setProperty('--p', String(done / total));
     bar.setAttribute('aria-valuenow', String(done));
-    bar.setAttribute('aria-valuetext', done + ' de ' + total);
+    bar.setAttribute('aria-valuetext', T.of(done, total));
     finishBtn.disabled = done !== total;
     progressHint.textContent = done === total
-      ? 'Listo. Ya puedes ver tu resultado.'
-      : 'Comprueba las ' + total + ' para ver tu resultado.';
+      ? T.allDone
+      : T.checkAll(total);
   }
 
   // ---------- answering ----------
@@ -209,7 +239,7 @@
     st.picked = srcIdx;
     var card = cardAt(qi);
     card.querySelector('.q-btn--check').disabled = false;
-    card.querySelector('.q-hint').textContent = 'Lista. Ahora comprueba tu respuesta.';
+    card.querySelector('.q-hint').textContent = T.ready;
   }
 
   function onCheck(qi) {
@@ -230,10 +260,10 @@
       label.classList.add('is-locked');
       if (src === correctIdx) {
         label.classList.add('is-correct');
-        label.appendChild(el('span', { class: 'opt__tag' }, [icon('i-check'), src === st.picked ? 'Tu acierto' : 'Correcta']));
+        label.appendChild(el('span', { class: 'opt__tag' }, [icon('i-check'), src === st.picked ? T.yourHit : T.correctTag]));
       } else if (src === st.picked) {
         label.classList.add('is-wrong');
-        label.appendChild(el('span', { class: 'opt__tag' }, [icon('i-cross'), 'Tu elección']));
+        label.appendChild(el('span', { class: 'opt__tag' }, [icon('i-cross'), T.yourPick]));
       }
     });
 
@@ -242,8 +272,8 @@
     feedback.textContent = '';
     appendAll(feedback, [
       el('span', { class: 'q-feedback__icon', 'aria-hidden': 'true' }, [icon(st.right ? 'i-check' : 'i-cross')]),
-      el('p', { class: 'q-verdict' }, st.right ? 'Correcto' : 'Incorrecto'),
-      st.right ? null : el('p', { class: 'q-answer' }, 'Respuesta correcta: «' + q.options[correctIdx].text.trim() + '»'),
+      el('p', { class: 'q-verdict' }, st.right ? T.right : T.wrong),
+      st.right ? null : el('p', { class: 'q-answer' }, T.answer(q.options[correctIdx].text.trim())),
       el('p', { class: 'q-why' }, q.explanation)
     ]);
     feedback.hidden = false;
@@ -268,22 +298,22 @@
       if (!st.right && blocks.indexOf(block) === -1) blocks.push(block);
     });
     missedEl.textContent = blocks.length
-      ? 'Repasa los bloques ' + joinSpanish(blocks) + " antes de la siguiente sesión."
-      : 'Ni un fallo: pasaste todo.';
+      ? T.review(joinList(blocks))
+      : T.noMiss;
 
     var best = recordBest(hits);
     bestEl.hidden = false;
-    bestEl.textContent = 'Tu mejor marca: ' + best + ' de ' + total + '.';
+    bestEl.textContent = T.best(best, total);
 
     resultEl.hidden = false;
     resultEl.focus();
   }
 
   function resultMessage(hits, ratio) {
-    if (hits === total) return 'Sesión perfecta. Ahora aplícalo en tu próximo cambio.';
-    if (ratio >= 0.75) return 'Muy bien. Repasa lo que fallaste y sigue.';
-    if (ratio >= 0.5) return 'Vas bien. Un repaso de los bloques fallidos y listo.';
-    return 'Nada grave: para eso es el repaso. Vuelve a los bloques y reintenta.';
+    if (hits === total) return T.perfect;
+    if (ratio >= 0.75) return T.great;
+    if (ratio >= 0.5) return T.good;
+    return T.low;
   }
 
   function readStoredBest() {

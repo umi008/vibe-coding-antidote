@@ -5,6 +5,11 @@
 //   node build.mjs --samples    -> also includes src/slides/_*.html (component samples)
 //   node build.mjs --out <file> -> write somewhere else (default: diapos.html)
 //   node build.mjs --linked     -> keep assets/ references instead of embedding them
+//   node build.mjs --lang en    -> build only one language (es | en); default builds both
+//
+// Languages: Spanish sources live in src/ and build to ./diapos.html + ./quiz-sesion-N.html.
+// English sources live in src/en/ (head.html, tail.html, slides/, quizzes/) and build to
+// en/slides.html + en/quiz-session-N.html. The sprite and assets/ are shared.
 //
 // Quizzes: src/quizzes/quiz-sesion-N.html (linked sources) -> ./quiz-sesion-N.html (self-contained),
 // built together with the deck unless --out / --files / --samples is used.
@@ -20,7 +25,7 @@
 // Exit code is non-zero when a slide lacks id / data-session / data-title, slide ids or
 // any id attribute are duplicated, a data-goto target does not exist, or no slide is found.
 
-import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -28,6 +33,10 @@ export const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.join(ROOT, 'src');
 const SLIDES_DIR = path.join(SRC, 'slides');
 const VALID_SESSIONS = new Set(['0', '1', '2', '3', '4', '5']);
+export const LANGS = {
+  es: { src: SRC, out: ROOT, deck: 'diapos.html' },
+  en: { src: path.join(SRC, 'en'), out: path.join(ROOT, 'en'), deck: 'slides.html' },
+};
 
 /** Lists slide files in build order. Underscore files (samples) go last and need `samples`. */
 export function listSlideFiles(slidesDir = SLIDES_DIR, { samples = false } = {}) {
@@ -150,14 +159,16 @@ export function validateDeck(fileSlides) {
 }
 
 /** Builds the full deck HTML string. Pure except for reading src/. */
-export function buildDeck({ samples = false, root = ROOT, onlyFiles = null } = {}) {
-  const srcDir = path.join(root, 'src');
+export function buildDeck({ samples = false, root = ROOT, onlyFiles = null, srcDir = path.join(root, 'src') } = {}) {
   const slidesDir = path.join(srcDir, 'slides');
+  const rel = (p) => path.relative(root, p).split(path.sep).join('/');
   const head = readFileSync(path.join(srcDir, 'head.html'), 'utf8');
-  const sprite = existsSync(path.join(srcDir, 'sprite.svg.html')) ? readFileSync(path.join(srcDir, 'sprite.svg.html'), 'utf8') : '';
+  // The icon sprite is shared: a language folder without its own sprite uses src/sprite.svg.html.
+  const spriteFile = [path.join(srcDir, 'sprite.svg.html'), path.join(root, 'src', 'sprite.svg.html')].find((f) => existsSync(f));
+  const sprite = spriteFile ? readFileSync(spriteFile, 'utf8') : '';
   const tail = readFileSync(path.join(srcDir, 'tail.html'), 'utf8');
   const files = listSlideFiles(slidesDir, { samples }).filter((f) => !onlyFiles || onlyFiles.includes(f));
-  const fileSlides = files.map((f) => ({ file: `src/slides/${f}`, text: readFileSync(path.join(slidesDir, f), 'utf8') }));
+  const fileSlides = files.map((f) => ({ file: rel(path.join(slidesDir, f)), text: readFileSync(path.join(slidesDir, f), 'utf8') }));
 
   const { errors, warnings, slides } = validateDeck(fileSlides);
   const parts = [head, sprite, ...fileSlides.map((f) => f.text), tail];
@@ -188,30 +199,43 @@ export function inlineAssets(html, root = ROOT) {
     });
 }
 
-/** Writes ./quiz-*.html from src/quizzes/ (embedding assets unless `linked`). */
-function buildQuizzes({ linked = false } = {}) {
-  const dir = path.join(SRC, 'quizzes');
+/** Writes <out>/quiz-*.html from <src>/quizzes/ (embedding assets unless `linked`). */
+function buildQuizzes({ linked = false, lang = LANGS.es } = {}) {
+  const dir = path.join(lang.src, 'quizzes');
   if (!existsSync(dir)) return;
+  mkdirSync(lang.out, { recursive: true });
   for (const f of readdirSync(dir).filter((n) => n.endsWith('.html')).sort()) {
     const html = readFileSync(path.join(dir, f), 'utf8');
     const out = linked ? html : inlineAssets(html);
-    writeFileSync(path.join(ROOT, f), out, 'utf8');
-    console.log(`Wrote ${f} (${Buffer.byteLength(out)} bytes)`);
+    const file = path.join(lang.out, f);
+    writeFileSync(file, out, 'utf8');
+    console.log(`Wrote ${path.relative(ROOT, file)} (${Buffer.byteLength(out)} bytes)`);
   }
 }
 
 function main(argv) {
+  const langIdx = argv.indexOf('--lang');
+  const requested = langIdx >= 0 ? [argv[langIdx + 1]] : Object.keys(LANGS).filter((k) => existsSync(path.join(LANGS[k].src, 'head.html')));
+  for (const code of requested) {
+    if (!LANGS[code]) { console.error(`Unknown --lang "${code}" (use ${Object.keys(LANGS).join(' | ')})`); process.exit(1); }
+    if (requested.length > 1) console.log(`
+== ${code} ==`);
+    buildLang(argv, LANGS[code]);
+  }
+}
+
+function buildLang(argv, lang) {
   if (argv.includes('--quizzes-only')) {
-    buildQuizzes({ linked: argv.includes('--linked') });
+    buildQuizzes({ linked: argv.includes('--linked'), lang });
     return;
   }
   const samples = argv.includes('--samples');
   const outIdx = argv.indexOf('--out');
-  const outFile = outIdx >= 0 ? path.resolve(argv[outIdx + 1]) : path.join(ROOT, 'diapos.html');
+  const outFile = outIdx >= 0 ? path.resolve(argv[outIdx + 1]) : path.join(lang.out, lang.deck);
   // --files a.html,b.html : build only those slide files (parallel writers use this with a private --out)
   const filesIdx = argv.indexOf('--files');
   const onlyFiles = filesIdx >= 0 ? argv[filesIdx + 1].split(',').map((s) => s.trim()).filter(Boolean) : null;
-  const result = buildDeck({ samples, onlyFiles });
+  const result = buildDeck({ samples, onlyFiles, srcDir: lang.src });
   if (!argv.includes('--linked') && !result.errors.length) result.html = inlineAssets(result.html);
 
   for (const f of result.files) console.log(`${String(f.slides).padStart(3)} slide(s)  ${f.file}`);
@@ -219,13 +243,14 @@ function main(argv) {
   for (const w of result.warnings) console.warn(`WARN  ${w}`);
   if (result.errors.length) {
     for (const e of result.errors) console.error(`ERROR ${e}`);
-    console.error(`Build failed with ${result.errors.length} error(s); diapos.html not written.`);
+    console.error(`Build failed with ${result.errors.length} error(s); ${lang.deck} not written.`);
     process.exit(1);
   }
+  mkdirSync(path.dirname(outFile), { recursive: true });
   writeFileSync(outFile, result.html, 'utf8');
   console.log(`Wrote ${path.relative(process.cwd(), outFile) || outFile} (${Buffer.byteLength(result.html)} bytes)`);
 
-  if (outIdx < 0 && !onlyFiles && !samples) buildQuizzes({ linked: argv.includes('--linked') });
+  if (outIdx < 0 && !onlyFiles && !samples) buildQuizzes({ linked: argv.includes('--linked'), lang });
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {

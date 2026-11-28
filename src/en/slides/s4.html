@@ -1,0 +1,392 @@
+<!-- Session 4 · Quality (blocks 13–15). Order: recap, block 13 (QA with an agent), block 14 (code review), block 15 (signals), end. -->
+
+<section class="slide slide--top" id="s4-repaso" data-session="4" data-title="Session 3 recap">
+  <h2>Before we move on: Session 3</h2>
+  <div class="stack-col">
+    <div><span class="sticker c-sun sticker--tag sticker--big" style="--rot: -2deg;">How is an MCP different from an API?</span></div>
+    <div><span class="sticker c-mint sticker--big" style="--rot: 2deg;">What is a skill, in one sentence?</span></div>
+    <div><span class="sticker c-blue sticker--big rot-flat">Safari case: what do you do before touching code?</span></div>
+  </div>
+  <aside class="notes">
+    <p>Open with three questions from Session 3. Give them a few seconds and ask for answers out loud. Answers: an MCP is a standard protocol that exposes tools to any compatible harness; an API is a specific integration someone codes by hand. A skill is a procedure in markdown that the agent loads when the task calls for it. In the Safari case, the agent first asks which steps reproduce the bug, in which browser, and whether there is a visible error, before touching code.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s4-qa-cuello" data-session="4" data-block="13" data-title="QA: the bottleneck">
+  <h2>QA comes in late: the agent goes first</h2>
+  <div class="ba">
+    <div class="ba__col">
+      <h3>Before</h3>
+      <p>QA gets the build and finds bugs late; fixing them costs more.</p>
+    </div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="ba__col ba__col--after">
+      <h3>Now</h3>
+      <p>The agent pre-tests your dev environment and hands over findings before QA.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Opening question: when does your team find bugs, before or after QA sees them? Most arrive late. The build goes to dev, QA has a queue, and by the time the bug shows up it costs more to fix. It is not that QA does a bad job: what should have been caught earlier reaches them late. The block's message: you do not do any QA yourself. You tell the agent to test the already deployed dev environment, before human QA. It does not replace QA; it hands them organized findings. Playwright MCP is a real browser: it opens any URL it can reach. There is no official example of this use; it is a reasonable inference worth testing in your environment. Ask the group: which bug from last week would have surfaced earlier with a first pass?</p>
+  </aside>
+</section>
+
+<section class="slide slide--top" id="s4-qa-mcp" data-session="4" data-block="13" data-title="A real browser, read as text">
+  <h2>A real browser, read as text</h2>
+  <div class="flow" role="list" aria-label="Your agent, the MCP server and the real browser">
+    <div class="node" role="listitem"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-robot"/></svg> Your agent</div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node node--accent" role="listitem"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-plug"/></svg> MCP server</div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node node--antidote" role="listitem"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-window"/></svg> Real browser</div>
+  </div>
+  <div class="callout">
+    <span class="callout__icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg></span>
+    <p>By default it reads the page as an accessibility tree: structured text, not an image.</p>
+  </div>
+  <p class="margin-note">images only for visual checks</p>
+  <aside class="notes">
+    <p>Playwright MCP is an MCP server. The agent requests actions (open a URL, click, type) and the server runs them in a real browser. Because it is MCP, it works with any harness that speaks it. What matters is how it reads the page: by default it uses browser_snapshot, the accessibility tree, which is structured text. The screenshot (browser_take_screenshot) is for visual checks. Requirement: Node 18 or later. Repository: github.com/microsoft/playwright-mcp. Note: the README itself recommends, for coding agents, the Playwright CLI with skills (github.com/microsoft/playwright-cli) because it uses fewer tokens; the MCP is for iterative exploration and long flows. The guardrails are the same for both.</p>
+  </aside>
+</section>
+
+<section class="slide slide--top" id="s4-qa-config" data-session="4" data-block="13" data-title="MCP config in your harness">
+  <h2>One step: paste the config into your harness</h2>
+  <pre class="code" tabindex="0" aria-label="Standard Playwright MCP server config, in JSON"><code>{
+  "mcpServers": { "playwright": { "command": "npx", "args": ["@playwright/mcp@latest"] } }
+}</code></pre>
+  <table class="lite">
+    <thead><tr><th>Harness</th><th>How you add it</th></tr></thead>
+    <tbody>
+      <tr><td>Claude Code</td><td><code>claude mcp add playwright -- npx @playwright/mcp@latest --headless --isolated</code></td></tr>
+      <tr><td>Codex</td><td><code>codex mcp add playwright npx "@playwright/mcp@latest"</code></td></tr>
+      <tr><td>VS Code</td><td><code>code --add-mcp '{"name":"playwright","command":"npx","args":["@playwright/mcp@latest"]}'</code></td></tr>
+      <tr><td>Others</td><td>Gemini CLI, Cursor, opencode or another: paste the standard config into its MCP file.</td></tr>
+    </tbody>
+  </table>
+  <span class="sticker c-sun sticker--tag rot-flat float float--tr">Requires Node 18+</span>
+  <aside class="notes">
+    <p>Same config, different commands. Check that it connected using your harness's MCP status command. This JSON block is the standard config, the same for any harness that speaks MCP: it runs the Playwright server with npx, at the latest version. If your harness declares MCP servers differently, paste this same information into its MCP file. Flags, if you need them, go inside args. It requires Node 18 or later. Claude Code needs the double dash (--) to separate the server's flags from its own CLI flags; here we pass headless and isolated. Codex and VS Code have their own command. For Gemini CLI, Cursor, opencode or another harness, there is no install command in the server's README: paste the standard config into its MCP file. If you cannot find the section, search for "mcp" in its documentation. Discussion question: where does your harness keep its list of MCP servers today?</p>
+  </aside>
+</section>
+
+<section class="slide" id="s4-checkin-mcp" data-session="4" data-block="13" data-title="Recap: how the agent reads the page">
+  <div class="checkin">
+    <p class="checkin__kicker">Recap question</p>
+    <h2 class="checkin__q">By default, how does the agent read the page?</h2>
+    <ol class="checkin__opts">
+      <li class="checkin__opt"><span class="checkin__letter">A</span>As an image (screenshot)</li>
+      <li class="checkin__opt"><span class="checkin__letter">B</span>As an accessibility tree (snapshot)</li>
+      <li class="checkin__opt"><span class="checkin__letter">C</span>As the full raw HTML</li>
+    </ol>
+    <p class="checkin__answer" data-step>Answer: <strong>B</strong>. Structured text; the image is for visual checks.</p>
+  </div>
+  <aside class="notes">
+    <p>Pause to recap. Ask them to answer without looking at the previous slide: how does the agent read the page by default? Answer B: the snapshot, an accessibility tree. It is structured text and the preferred mode. The image is for visual things, such as layout or colors. If someone picks the image, ask them when they would use it and let them discuss before giving the answer.</p>
+  </aside>
+</section>
+
+<section class="slide slide--top" id="s4-qa-prompt" data-session="4" data-block="13" data-title="The QA loop with an agent">
+  <h2>You say "test it": the agent runs the loop</h2>
+  <p class="lead">You review the fixes and answer its questions.</p>
+  <pre class="code" tabindex="0" aria-label="Prompt template for the first QA pass"><code>Open [dev URL] and act as QA: come in as a first-time user.
+Sign up, finish onboarding and log out.
+Use accessibility snapshots; take screenshots only for visual checks.
+Log console errors and anything broken or confusing.
+Stop before any payment or delete action.
+End with a table: step, expected, actual, severity.</code></pre>
+  <p class="caption">Suggested template, not from the Playwright docs.</p>
+  <div class="flow" role="list" aria-label="Explore, report, propose and ask, retest">
+    <div class="node" role="listitem">Explore</div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node" role="listitem">Report</div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node node--accent" role="listitem">Propose and ask</div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node node--antidote" role="listitem">Retest</div>
+  </div>
+  <aside class="notes">
+    <p>This is the request for the first pass. Four parts make it work: the agent acts as QA and comes in as a first-time user; it uses snapshots; it logs console errors; and it ends with a findings table with severity. The limit on payments and deletes goes in the same prompt. It is a suggested template, not from the Playwright docs. Recommend saving it and adapting it per flow: sign-up, login, checkout. This is the loop I want them to see. You say "test it." The agent explores, reports with step, expected, actual and severity, proposes fixes and asks you questions. Then it retests to confirm. Your job is to answer and decide which fix applies. A proposed fix is not an applied fix: review it first. When it retests, compare against the previous report to see what changed.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s4-qa-piramide" data-session="4" data-block="13" data-title="The test pyramid">
+  <div class="split-visual">
+    <div class="stack-col">
+      <h2>Automate from the bottom up</h2>
+      <p>Many unit tests, some integration, few E2E. E2E tests are slow and brittle.</p>
+    </div>
+    <ol class="stack">
+      <li class="stack__layer stack__layer--accent" style="--i: 2;">E2E: the frontend in the browser</li>
+      <li class="stack__layer" style="--i: 1;">Integration: backend and API</li>
+      <li class="stack__layer" style="--i: 0;">Unit: isolated functions</li>
+    </ol>
+  </div>
+  <aside class="notes">
+    <p>The classic pyramid: many unit tests, fast and cheap; some integration tests, which test modules together or endpoints; and few E2E tests in the browser, slow and brittle. For your agent: the frontend is tested in the browser (E2E); the backend, with real API requests, checking the status code and payload shape (integration); the logic, with unit tests. Automate the critical flows first. The pyramid shape is a heuristic, not a law.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s4-qa-api" data-session="4" data-block="13" data-title="Backend: API tests">
+  <h2>Backend: API tests with real requests</h2>
+  <div class="flow" role="list" aria-label="Real request, status and payload shape, table report">
+    <div class="node" role="listitem">Real request</div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node node--accent" role="listitem">Status and payload shape</div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node node--antidote" role="listitem">Table report</div>
+  </div>
+  <pre class="code" tabindex="0" aria-label="Prompt template for API tests"><code>Call the [API] endpoints with real requests ([method] [path]),
+using [test credential].
+Check the status code and payload shape against [contract or docs].
+Report in a table: endpoint, expected, actual, severity.
+Only against the test environment.</code></pre>
+  <p class="caption">Suggested template: replace each [bracket] with your case.</p>
+  <aside class="notes">
+    <p>Backend tests: the agent calls the endpoints with real requests and checks the status code and payload shape against the contract or docs. It delivers a table with endpoint, expected, actual and severity, just like the frontend pre-test. Use a test credential and only the test environment: the same guardrails apply. This is the integration layer of the pyramid. Ask the group: which API contract or docs does your team compare against?</p>
+  </aside>
+</section>
+
+<section class="slide slide--top" id="s4-qa-modos" data-session="4" data-block="13" data-title="Two ways to test with Playwright, plus an optional one">
+  <h2>Two ways to test with Playwright, plus an optional one</h2>
+  <table class="lite">
+    <thead><tr><th></th><th>Exploratory MCP</th><th>Specs (npx playwright test)</th><th>Test agents (optional)</th></tr></thead>
+    <tbody>
+      <tr><td>Who decides the steps</td><td>The agent, on every run</td><td>The test file, always the same</td><td>The agent writes the plan and the tests</td></tr>
+      <tr><td>What for</td><td>Finding what you weren't looking for</td><td>Regression and CI</td><td>Generating specs faster</td></tr>
+      <tr><td>Result</td><td>Agent report</td><td>Repeatable pass or fail</td><td>Specs you then run with npx playwright test</td></tr>
+    </tbody>
+  </table>
+  <p class="caption">Agent setup: npx playwright init-agents --loop=claude (also vscode, codex and opencode).</p>
+  <span class="sticker c-antidote sticker--pill rot-pos">They complement each other: explore, lock in, generate</span>
+  <aside class="notes">
+    <p>Two ways and an optional one, with different purposes. The MCP is exploratory: the agent decides the steps on every run and brings you what you weren't looking for. The npx playwright test specs are deterministic: same steps, same result; they are for regression and CI. Playwright's test agents help generate specs: the planner writes the plan, the generator writes the tests and the healer proposes patches for the failing ones. They are optional; review what they generate like any other code.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s4-checkin-ci" data-session="4" data-block="13" data-title="Recap: what runs in CI">
+  <div class="checkin">
+    <p class="checkin__kicker">Recap question</p>
+    <h2 class="checkin__q">What runs in CI on every change?</h2>
+    <ol class="checkin__opts">
+      <li class="checkin__opt"><span class="checkin__letter">A</span>The agent via MCP, on every run</li>
+      <li class="checkin__opt"><span class="checkin__letter">B</span>npx playwright test, with fixed specs</li>
+      <li class="checkin__opt"><span class="checkin__letter">C</span>Nothing: you run it by hand</li>
+    </ol>
+    <p class="checkin__answer" data-step>Answer: <strong>B</strong>. Fixed steps, repeatable result.</p>
+  </div>
+  <aside class="notes">
+    <p>A concept question, no syntax. Answer B: the fixed specs. They run the same way every time, so the result is repeatable. The MCP picks different steps on every run, which is why it is for exploring, not for CI. If someone says the MCP can also run in CI, ask what happens when the agent picks a different path.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s4-qa-guardrails" data-session="4" data-block="13" data-title="Guardrails">
+  <h2>Guardrails: non-negotiable</h2>
+  <div class="grid-3">
+    <div class="warn"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-warning"/></svg>Never against production</div>
+    <div class="warn"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-warning"/></svg>Test data only</div>
+    <div class="warn"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-warning"/></svg><span>Restrict domains<br>--allowed-origins</span></div>
+    <div class="warn"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-warning"/></svg><span>No real credentials<br>Login: --storage-state</span></div>
+    <div class="warn"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-warning"/></svg>Stop before payments or deletes</div>
+    <div class="warn"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-warning"/></svg>A human reviews the findings</div>
+  </div>
+  <aside class="notes">
+    <p>These are the non-negotiable limits. Never against production: only dev, staging or a test environment. Only fake data. Restrict domains with allowed-origins, knowing the README warns it is not a security boundary: the real defense is the isolated test environment. Never paste real credentials into the chat; for login, use storage-state with a disposable test account. Stop before payments or deletes. And a human reviews the findings before acting: the agent proposes, you decide. Ask: who on your team has access to the test account?</p>
+  </aside>
+</section>
+
+<section class="slide" id="s4-qa-permanentes" data-session="4" data-block="13" data-title="From findings to permanent tests">
+  <h2>From finding to permanent test</h2>
+  <ol class="timeline">
+    <li class="timeline__item" data-step><strong>Confirmed bug</strong><span>Real, not a false positive.</span></li>
+    <li class="timeline__item" data-step><strong>Red test</strong><span>A test that fails today.</span></li>
+    <li class="timeline__item" data-step><strong>Green fix</strong><span>Then the fix.</span></li>
+  </ol>
+  <p class="caption">It stays in the repo and runs in CI.</p>
+  <span class="sticker c-sun sticker--tag rot-steep">One test per finding</span>
+  <aside class="notes">
+    <p>The agent delivers the findings table. You confirm which ones are real bugs and discard false positives. For each confirmed bug, first a test that fails today; then the fix that turns it green. The test stays in the repo and runs in CI. Ask the agent to confirm the test fails before proposing any fix. Discussion question: why is an agent's finding not a test yet? Because it is not repeatable until it is frozen as a deterministic test.</p>
+  </aside>
+</section>
+
+<section class="slide slide--top" id="s4-cr-flags" data-session="4" data-block="14" data-title="Five red flags in AI code">
+  <h2>Five red flags in AI code</h2>
+  <table class="lite">
+    <thead><tr><th>Red flag</th><th>What to look for</th></tr></thead>
+    <tbody>
+      <tr><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bug"/></svg> Tautological tests</td><td>They pass without checking anything, for example <code>assert result is not None</code>.</td></tr>
+      <tr><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-flask"/></svg> Code never run</td><td>It looks right, but nobody ran the program or the real test.</td></tr>
+      <tr><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-puzzle"/></svg> Made-up dependencies</td><td>Packages that don't exist. Attackers register those names (slopsquatting).</td></tr>
+      <tr><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-scissors"/></svg> Unneeded complexity</td><td>Abstractions, layers or parameters nobody asked for.</td></tr>
+      <tr><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg> Made-up data</td><td>Metrics or requirements nobody stated. Reply "PENDING: specific question".</td></tr>
+    </tbody>
+  </table>
+  <span class="sticker c-sun sticker--tag rot-steep">Compiles is not "works"</span>
+  <aside class="notes">
+    <p>You can spot them in the diff without running anything. Tautological tests: ask yourself what would fail if the code were wrong. Code never run: ask for the real run, not "looks good." Made-up dependencies: before installing, check that the package exists, who publishes it and that it is the one you think. Complexity: if nobody asked for it, remove it. Made-up data: metrics, requirements or behaviors nobody defined; the agent fills the gap with something plausible. When you see one, reply PENDING: followed by a specific question, for example "PENDING: what counts as an expired session?" If the code and the spec don't match, report it; don't resolve it silently. The data point: a study with 16 models found that at least 5.2% of packages suggested by commercial models and 21.7% by open-source models do not exist (Spracklen et al., arXiv 2406.10279). Ask the group: what data showed up in your agent's last answer that nobody gave you?</p>
+  </aside>
+</section>
+
+<section class="slide slide--top" id="s4-cr-subagente" data-session="4" data-block="14" data-title="Have someone without your history review it">
+  <h2>Have someone without your history review it</h2>
+  <div class="ba">
+    <div class="ba__col">
+      <h3>Same context</h3>
+      <p>The agent that wrote it tends to confirm it.</p>
+    </div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="ba__col ba__col--after">
+      <h3>Fresh context</h3>
+      <p>A new subagent reviews only the diff.</p>
+    </div>
+  </div>
+  <p>The gate runs before you ask a person or a subagent for review.</p>
+  <aside class="notes">
+    <p>The agent that wrote the code has confirmation bias: it tends to explain why what it did is right. A new subagent, without the previous conversation, reviews the final diff the way an outsider would. In your harness, look for how to open a subagent or a new task; if there isn't one, open a fresh session and give it only the diff. The human still decides what gets in. It is the same principle as a cross human review. The human still decides what gets in.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s4-checkin-cr" data-session="4" data-block="14" data-title="Recap: why it shouldn't review itself">
+  <div class="checkin">
+    <p class="checkin__kicker">Recap question</p>
+    <h2 class="checkin__q">Why shouldn't the agent review its own work?</h2>
+    <ol class="checkin__opts">
+      <li class="checkin__opt"><span class="checkin__letter">A</span>Because it is slower</li>
+      <li class="checkin__opt"><span class="checkin__letter">B</span>Confirmation bias: it tends to justify itself</li>
+      <li class="checkin__opt"><span class="checkin__letter">C</span>It can't read the diff</li>
+    </ol>
+    <p class="checkin__answer" data-step>Answer: <strong>B</strong>. Without fresh context, review just confirms.</p>
+  </div>
+  <aside class="notes">
+    <p>Pause. Answer B: confirmation bias. Whoever wrote the code tends to explain why it is right. A reviewer without context questions instead of confirming. It is the same bias we have when reviewing our own code, which is why a new subagent or a fresh session is worth it.</p>
+  </aside>
+</section>
+
+<section class="slide slide--top" id="s4-medir-senales" data-session="4" data-block="15" data-title="We measure the method, not how much AI you use">
+  <h2>We measure the method, not how much AI you use</h2>
+  <ol class="stack">
+    <li class="stack__layer" style="--i: 0;"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-scissors"/></svg> AI changes reverted after merging</li>
+    <li class="stack__layer" style="--i: 0;"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg> Review time: with AI and without AI</li>
+    <li class="stack__layer" style="--i: 0;"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bug"/></svg> Incidents tied to code not reviewed thoroughly</li>
+    <li class="stack__layer stack__layer--accent" style="--i: 0;"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg> Do you trust what the AI generated without rereading it?</li>
+  </ol>
+  <aside class="notes">
+    <p>Four signals, eyeballed at every retro, no dashboard. Reverts: if they go up, review is falling short. Review time with and without AI: if reviewing AI PRs takes as long as or longer than writing by hand, the method saves nothing, it only moved the work. Incidents: the hardest signal; trace them back to code that was not reviewed thoroughly. Perception: a simple question at the retro, which says more than an aggregate metric. You don't need a cost dashboard. The goal is not to measure how much AI was used, but whether the method, with review, tests and judgment, is actually applied. Vibe coding disguised as speed gives itself away when code grows faster than it is read and nobody knows what was tested: speed without method versus method applied. Ask the group: which part of your workflow is method and which part is rush?</p>
+  </aside>
+</section>
+
+<section class="slide" id="s4-gate-comando" data-session="4" data-block="15" data-title="The one-word gate">
+  <h2>The one-word gate</h2>
+  <p class="lead">Same locally and in CI.</p>
+  <pre class="code" tabindex="0" aria-label="Single gate command"><code>make gate</code></pre>
+  <ol class="timeline">
+    <li class="timeline__item" data-step><strong>Install</strong><span>From the lockfile.</span></li>
+    <li class="timeline__item" data-step><strong>Lint</strong><span>Dead code.</span></li>
+    <li class="timeline__item" data-step><strong>Format</strong><span>No style debates.</span></li>
+    <li class="timeline__item" data-step><strong>Types</strong><span>Strict mode.</span></li>
+    <li class="timeline__item" data-step><strong>Tests</strong><span>With coverage.</span></li>
+    <li class="timeline__item" data-step><strong>Build</strong><span>Frontend only.</span></li>
+  </ol>
+  <div class="warn" data-step><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-warning"/></svg>No step is silenced with <code>|| true</code></div>
+  <aside class="notes">
+    <p>This is the gate: one command with one name, the same on your machine and in CI, so nobody gets to say "it passes on my machine." Walk through the order out loud. Installing from the lockfile comes first, so everyone tests the same versions. Then: lint (dead code and unused imports), format (zero style debate), types in strict mode (broken contracts between functions) and tests with coverage (real behavior, not just that it compiles). The build only applies if the project is frontend. A broken step stops the gate. Never silence it with <code>|| true</code>: the gate would go green without having run anything real. Examples by stack: ruff or eslint for lint, pyright or tsc for types, pytest or vitest for tests. With make, the runner changes but the name doesn't. Ask the group: how many different commands does your team use today to say something is fine?</p>
+  </aside>
+</section>
+
+<section class="slide" id="s4-gate-terminado" data-session="4" data-block="15" data-title="Done means gate with visible output">
+  <h2>"Done" means the gate, with visible output</h2>
+  <p class="lead">This is how you close every task, with evidence.</p>
+  <pre class="code" tabindex="0" aria-label="Closing message template"><code>Green: the full gate passed.
+Red or pending: what failed or didn't run, and why.
+Next step: one concrete action.</code></pre>
+  <span class="sticker c-sun sticker--tag rot-steep">No visible output, no "done"</span>
+  <aside class="notes">
+    <p>This is the closing message template. Three lines: what is green, what failed or is pending and why, and the next step. Also paste the visible gate output. Without that output, the task is not done, even if the code looks good. Ask the group: when was the last time you called something done without running the gate?</p>
+  </aside>
+</section>
+
+<section class="slide" id="s4-gate-guard" data-session="4" data-block="15" data-title="Guard first, in red">
+  <h2>Guard first, in red</h2>
+  <div class="flow" role="list" aria-label="Write the check, watch it go red, make it pass">
+    <div class="node" role="listitem">Write the check</div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node node--poison" role="listitem">Watch it go red</div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="node node--antidote" role="listitem">Make it pass</div>
+  </div>
+  <p class="caption">A guard that never failed protects nothing.</p>
+  <div class="callout">
+    <span class="callout__icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg></span>
+    <p>Test it too: it flags the bad case and ignores the similar harmless one.</p>
+  </div>
+  <aside class="notes">
+    <p>A guard is an automated check that prevents one specific mistake. Example: a test that fails if the gate contains <code>|| true</code>. First you write it and watch it fail in red; then you make it pass in green. A guard that never failed could be broken without you knowing. Test it with two cases too: one it must flag and a similar one it must ignore. Live exercise: have them write the guard, watch it go red, then turn it green.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s4-bugfix-test" data-session="4" data-block="15" data-title="A bugfix starts with a test">
+  <h2>A bugfix starts with a test</h2>
+  <div class="ba">
+    <div class="ba__col">
+      <h3>Before</h3>
+      <p>You fix it by eye and hope.</p>
+    </div>
+    <span class="flow__arrow" aria-hidden="true"></span>
+    <div class="ba__col ba__col--after">
+      <h3>After</h3>
+      <p>A test that reproduces the bug, in red.</p>
+    </div>
+  </div>
+  <span class="sticker c-antidote sticker--pill rot-pos"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Hermetic: no network, no ordering</span>
+  <p class="margin-note">which test would have failed before?</p>
+  <aside class="notes">
+    <p>Before touching the bug's code, write a test that reproduces it and watch it fail. Then the fix turns it green. That way you know the fix corrects something real and that the bug can't come back without you noticing. Hermetic tests: they don't depend on the network or on the order they run in. If a test needs the network or another test's result, it isn't reliable. Ask the group: which test would have failed before the last fix you made?</p>
+  </aside>
+</section>
+
+<section class="slide" id="s4-gate-pisos" data-session="4" data-block="15" data-title="Floors that only go up">
+  <h2>Floors that only go up</h2>
+  <p class="lead">A floor can go up. It never goes down to pass the gate.</p>
+  <div class="two-col">
+    <div class="ba__col">
+      <h3>Hard threshold</h3>
+      <p>Blocks the gate if it isn't met.</p>
+    </div>
+    <div class="ba__col">
+      <h3>Soft signal</h3>
+      <p>Informs the review; doesn't block.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Separate two things. A hard threshold is a check that blocks: if it isn't met, the change doesn't go through. A soft signal informs: you look at it in the retro, but it stops nothing. Rule: a floor only goes up. If a change needs to lower it to pass, the problem is the change, not the floor. Your team sets the actual values from its own history. Ask the group: which check in your project is a hard threshold and which is just a signal?</p>
+  </aside>
+</section>
+
+<section class="slide" id="s4-checkin-gate" data-session="4" data-block="15" data-title="Recap: what done means">
+  <div class="checkin">
+    <p class="checkin__kicker">Recap question</p>
+    <h2 class="checkin__q">What should your closing message say?</h2>
+    <ol class="checkin__opts">
+      <li class="checkin__opt"><span class="checkin__letter">A</span>Just the diff</li>
+      <li class="checkin__opt"><span class="checkin__letter">B</span>"Done"</li>
+      <li class="checkin__opt"><span class="checkin__letter">C</span>What is green, what failed or is pending, and the next step</li>
+    </ol>
+    <p class="checkin__answer" data-step>Answer: <strong>C</strong>. Without visible output, nobody can verify "done."</p>
+  </div>
+  <aside class="notes">
+    <p>Pause to recap, without looking at the previous slide. Answer C: the status of each part of the gate and the next step. A bare "done" leaves the reviewer nothing to verify. If someone picks A, ask them what would happen if the diff had a bug the tests would have caught.</p>
+  </aside>
+</section>
+
+<section class="slide slide--top" id="s4-fin" data-session="4" data-title="End of session 4">
+  <h2>End of session 4</h2>
+  <ol class="timeline">
+    <li class="timeline__item" data-step><strong>Pre-testing</strong><span>The agent tests and reports.</span></li>
+    <li class="timeline__item" data-step><strong>Fixed tests</strong><span>First a red test, then the fix.</span></li>
+    <li class="timeline__item" data-step><strong>Reviewed code</strong><span>Compiling isn't enough.</span></li>
+  </ol>
+  <span class="sticker c-violet sticker--pill rot-pos"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-rocket"/></svg>Session 5: your workflow and learning from others</span>
+  <p class="margin-note">which one will you apply this week?</p>
+  <aside class="notes">
+    <p>Close with the three ideas that should stick: pre-testing with an agent, findings turned into tests, and AI code reviewed without trusting that it compiled. Final question: which one would you apply this week? Preview of Session 5: prepackaged workflows, how to learn from others without cloning their setup, and how to build your own workflow. Before the break, ask them to answer one of today's recap questions.</p>
+  </aside>
+</section>

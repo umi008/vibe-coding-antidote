@@ -1,0 +1,24 @@
+  </main>
+  <nav class="toolbar" aria-label="Presentation controls">
+    <button type="button" class="tool" data-action="prev" aria-label="Previous slide"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chev-left"/></svg></button>
+    <button type="button" class="tool" data-action="next" aria-label="Next slide"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chev-right"/></svg></button>
+    <button type="button" class="tool" data-action="overview" aria-label="Overview (O)" aria-haspopup="dialog"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-grid"/></svg></button>
+    <button type="button" class="tool" data-action="notes" aria-label="Speaker notes (N)" aria-haspopup="dialog"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-notes"/></svg></button>
+    <button type="button" class="tool" data-action="theme" aria-label="Toggle light or dark theme (D)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+  </nav>
+  <div class="counter" id="counter" aria-hidden="true"></div>
+  <p class="sr-only" id="announcer" aria-live="polite"></p>
+  <div class="overlay" id="overview" role="dialog" aria-modal="true" aria-label="Slide overview" hidden>
+    <div class="overview" id="overview-grid"></div>
+  </div>
+  <div class="overlay" id="notes" role="dialog" aria-modal="true" aria-labelledby="notes-title" hidden>
+    <article class="notes-panel">
+      <h2 class="notes-panel__title" id="notes-title"></h2>
+      <div class="notes-panel__body" id="notes-body"></div>
+      <p class="notes-panel__hint">N closes · ← → change slide</p>
+    </article>
+  </div>
+</div>
+<script src="assets/deck.js"></script>
+</body>
+</html>

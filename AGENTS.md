@@ -6,10 +6,11 @@ Course "Programar con IA sin vibecodear": slides, quizzes and one markdown hando
 - `curso-ia-sin-vibecodear.md`: course text, source of truth for content.
 - `src/slides/*.html`, `src/quizzes/*.html`, `src/KIT.md`: sources. `assets/`: theme and deck engine.
 - `diapos.html`, `quiz-sesion-*.html`: generated and self-contained. Never edit by hand.
+- English: `src/en/` (head, tail, slides, quizzes) builds to `en/slides.html` and `en/quiz-session-*.html`; `en/course.md` mirrors the Spanish course. Keep both languages in sync.
 - `build.mjs`, `tools/`: build and checks.
 
 ## Commands
-- `node build.mjs`: regenerate deck and quizzes.
+- `node build.mjs`: regenerate deck and quizzes for both languages (`--lang es|en` for one).
 - `node tools/check-deck.mjs`: must end with 0 WARN / 0 FAIL.
 - `node tools/check-quiz.mjs`: every quiz PASS.
 
